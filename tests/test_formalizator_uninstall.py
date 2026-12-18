@@ -26,6 +26,8 @@ def _no_real_registry_writes(monkeypatch):
     """
     from formalizator.installer import scaffold as _scaffold
     monkeypatch.setattr(_scaffold, "_register_in_windows_apps", lambda *_a, **_kw: None)
+    # Same for the .obrazac file association: it writes real HKCU keys.
+    monkeypatch.setattr(_scaffold, "_register_file_type", lambda *_a, **_kw: None)
     from biracki_odbor.installer import scaffold as _oik_scaffold
     monkeypatch.setattr(_oik_scaffold, "_register_in_windows_apps", lambda *_a, **_kw: None)
     # The *removal* side is the more damaging half: perform_uninstall
@@ -34,6 +36,7 @@ def _no_real_registry_writes(monkeypatch):
     # Formalizator genuinely installed, running the test suite silently
     # removed its Add/Remove Programs entry — observed, not theoretical.
     monkeypatch.setattr(uninstall, "unregister_from_windows_apps", lambda *_a, **_kw: None)
+    monkeypatch.setattr(uninstall, "unregister_file_type", lambda *_a, **_kw: None)
 
 
 def _fake_starter_root(tmp_path: Path, monkeypatch) -> Path:

@@ -187,6 +187,9 @@ class CollapsibleSection(QWidget):
             self._count_lbl.setText(f"({n})")
             self._count_lbl.setVisible(True)
 
+    def set_title(self, text: str) -> None:
+        self._title_lbl.setText(text)
+
     def set_description(self, text: str) -> None:
         self._desc_lbl.setText(text)
         self._desc_lbl.setVisible(bool(text))

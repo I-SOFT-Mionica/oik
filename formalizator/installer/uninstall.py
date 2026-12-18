@@ -231,6 +231,12 @@ def unregister_from_windows_apps() -> None:
         log.warning("could not unregister from Windows Apps: %s", exc)
 
 
+def unregister_file_type() -> None:
+    from formalizator.installer import file_association
+
+    file_association.unregister()
+
+
 def remove_base_if_empty(base_dir: Path | str, result: UninstallResult) -> UninstallResult:
     """Only if nothing is left — anything the operator put in the folder
     themselves keeps it alive rather than being deleted with it."""
@@ -307,6 +313,7 @@ def perform_uninstall(base_dir: Path | str, *, remove_shortcut: bool = True) -> 
         remove_program_files(location, result)
     remove_temp_previews(result)
     unregister_from_windows_apps()
+    unregister_file_type()
 
     locations = data_locations(base_dir)
     running = _running_executable()

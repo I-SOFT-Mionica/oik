@@ -49,7 +49,7 @@ from docx.oxml.ns import qn
 from docx.shared import Pt
 
 from biracki_odbor.config.commission import terms_for, vrsta_for
-from biracki_odbor.config import declension
+from biracki_odbor.config import declension, proposer
 from biracki_odbor.config.election import ElectionConfig
 from biracki_odbor.config.oik import OikConstants
 from biracki_odbor.core.phase3_docx import (
@@ -266,8 +266,8 @@ def build_prestanak_document(
     ), align=JUSTIFY)
     _add_mixed_para(doc, [
         ("УПУТСТВО О ПРАВНОМ СРЕДСТВУ: Против овог решења ", False),
-        ("именовани и подносилац проглашене изборне листе кандидата за"
-         " народне посланике", True),
+        ("именовани и " + proposer.terms_for(
+            election.election.types, proposer.MP_SUFFIX).nominative, True),
         (" могу поднети приговор Републичкој изборној комисији у року од"
          " 72 часа од објављивања овог решења на веб-презентацији"
          " Републичке изборне комисије.", False),

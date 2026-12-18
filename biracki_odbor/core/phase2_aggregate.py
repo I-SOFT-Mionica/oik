@@ -286,6 +286,13 @@ def aggregate_party_files(
         for issue in file_issues:
             report.add(issue)
         for key, person in records:
+            if spec.slug == "prosireni" and election is not None:
+                # The form's own list decides the seat, not the slot
+                # number it was printed with (see function_for_party).
+                from biracki_odbor.core.prosireni_allocation import function_for_party
+                person.function = function_for_party(
+                    person.function, person.party, election.candidacies)
+                key = (key[0], person.function)
             if key in persons_by_slot and person.is_filled:
                 # ROW_OVERWRITE is a real bug in legacy code — surface it.
                 report.add(Issue(

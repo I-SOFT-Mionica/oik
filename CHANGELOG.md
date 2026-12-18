@@ -4,6 +4,32 @@
 
 Формат: [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/), верзионисање по [SemVer](https://semver.org/lang/sr/).
 
+## <small>0.106.2 (2026-12-14)</small>
+
+* fix(prosireni): decisions use the candidate's own name and ballot order ([43c9d72](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/43c9d72))
+
+## <small>0.106.1 (2026-11-09)</small>
+
+* fix(formalizator): report the released version, not 0.1.0 ([73300c5](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/73300c5))
+* test: keep late widget saves out of the real ~/OIK ([d13d59d](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/d13d59d))
+
+## 0.106.0 (2026-11-07)
+
+* feat(formalizator): double-clicking a .obrazac file imports the form ([541acba](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/541acba))
+* feat(formalizator): export and import forms as .obrazac files ([f613c61](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/f613c61))
+* feat(formalizator): one .obrazac file can carry several forms ([c24f881](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/c24f881))
+* test(date-picker): allow for the picker's minimum width ([2341c15](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/2341c15))
+* chore(formalizator): stop bundling the starter forms ([19f476a](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/19f476a))
+
+## <small>0.105.2 (2026-11-02)</small>
+
+* fix(resenja): presidential elections name candidate proposers, not lists ([daae232](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/daae232))
+
+## <small>0.105.1 (2026-11-02)</small>
+
+* fix(alati): removing an envelope block no longer crashes the app ([7454244](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/7454244))
+* ci(public): build and release workflows for the public oik repo ([3698ba8](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/3698ba8))
+
 ## 0.105.0 (2026-10-28)
 
 * feat(formalizator): settings store; choose the Čelik DLL and the card reader ([f2e2a85](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/f2e2a85))

@@ -150,6 +150,11 @@ def test_date_field_does_not_stretch_across_a_wide_form() -> None:
     host.show()
     QApplication.instance().processEvents()
     try:
-        assert dt.width() < 260, f"date field stretched to {dt.width()}px"
+        # Its natural width depends on the stylesheet an earlier test may
+        # have applied (~200-260 px); stretched it would be ~1100 px.
+        # Fixed policy: the hint, floored at the picker's minimum width.
+        natural = max(dt.sizeHint().width(), dt.minimumWidth())
+        assert dt.width() == natural, f"date field stretched to {dt.width()}px"
+        assert dt.width() < 400
     finally:
         host.deleteLater()

@@ -24,6 +24,7 @@ class Codes:
     ELECTION_INCOMPLETE = "ELECTION_INCOMPLETE"
     ELECTION_PLACEHOLDER = "ELECTION_PLACEHOLDER"
     PARTY_UNMATCHED = "PARTY_UNMATCHED"
+    REASONING_LIST_WORDING = "REASONING_LIST_WORDING"
     BM_UNKNOWN = "BM_UNKNOWN"
     EMPTY_BM = "EMPTY_BM"
     POPUNJENI_EMPTY = "POPUNJENI_EMPTY"
@@ -99,6 +100,12 @@ _MESSAGES: dict[str, str] = {
     Codes.OIK_INCOMPLETE: "ОИК поставке нису потпуне: {detail}",
     Codes.ELECTION_INCOMPLETE: "Изборна конфигурација није потпуна: {detail}",
     Codes.ELECTION_PLACEHOLDER: "Изборна конфигурација садржи примерне вредности: {detail}",
+    Codes.REASONING_LIST_WORDING: (
+        "Образложење ({detail}) у закључку и упутству о правном средству"
+        " помиње само подносиоце изборних листа, а на председничким изборима"
+        " предлог даје предлагач кандидата. У образложењу кликните"
+        " „Врати на подразумевано“ или исправите текст."
+    ),
     Codes.PARTY_UNMATCHED: (
         "Странка '{detail}' из збирне табеле није у листи 'party_full_names'."
         " Биће коришћен '_default'."

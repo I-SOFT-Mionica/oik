@@ -85,6 +85,9 @@ def perform_scaffold(
     # worse than no entry at all.
     if (base / UNINSTALLER_EXE_NAME).exists():
         _register_in_windows_apps(base)
+    # Same reasoning: a double-click on a .obrazac must land on a real exe.
+    if (base / APP_EXE_NAME).exists():
+        _register_file_type(base)
 
     return ScaffoldResult(base_dir=base, copied_files=copied, seeded_forms=seeded)
 
@@ -119,6 +122,14 @@ def _register_in_windows_apps(base_dir: Path) -> None:
         import logging
 
         logging.getLogger(__name__).warning("could not register in Windows Apps: %s", exc)
+
+
+def _register_file_type(base_dir: Path) -> None:
+    """Double-clicking a .obrazac form file imports it (see
+    installer.file_association)."""
+    from formalizator.installer import file_association
+
+    file_association.register(base_dir / APP_EXE_NAME)
 
 
 def _apply_folder_icon(folder: Path) -> None:

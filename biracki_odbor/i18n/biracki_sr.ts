@@ -130,94 +130,94 @@
 <context>
     <name>BlockLayout</name>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="210"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="211"/>
         <source>Up</source>
         <translation>Горе</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="210"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="211"/>
         <source>Move up</source>
         <translation>Помери горе</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="211"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="212"/>
         <source>Down</source>
         <translation>Доле</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="211"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="212"/>
         <source>Move down</source>
         <translation>Помери доле</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="212"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="213"/>
         <source>Remove</source>
         <translation>Уклони</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="212"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="213"/>
         <source>Remove block</source>
         <translation>Уклони блок</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="222"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="223"/>
         <source>Width:</source>
         <translation>Ширина:</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="229"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="230"/>
         <source>Block width in 12-column grid.
 12 = full width  |  6 = half  |  4 = third  |  3 = quarter</source>
         <translation>Ширина блока у 12-колонском растеру.
 12 = пуна ширина  |  6 = половина  |  4 = трећина  |  3 = четвртина</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="237"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="238"/>
         <source>Height:</source>
         <translation>Висина:</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="241"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="242"/>
         <source>Relative block height in rows (1 = standard row).</source>
         <translation>Релативна висина блока у редовима (1 = стандардни ред).</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="246"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="247"/>
         <source>Alignment:</source>
         <translation>Поравнање:</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="250"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="251"/>
         <source>Left</source>
         <translation>Лево</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="250"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="251"/>
         <source>Center</source>
         <translation>Центар</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="250"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="251"/>
         <source>Right</source>
         <translation>Десно</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="319"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="320"/>
         <source>Save</source>
         <translation>Сачувај</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="369"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="370"/>
         <source>+ Add block</source>
         <translation>+ Додај блок</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="372"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="373"/>
         <source>Reset to default</source>
         <translation>Врати на подразумевано</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/block_layout_editor.py" line="523"/>
+        <location filename="../gui/widgets/block_layout_editor.py" line="543"/>
         <source>Saved ✓</source>
         <translation>Сачувано ✓</translation>
     </message>
@@ -225,12 +225,12 @@
 <context>
     <name>CollapsibleSection</name>
     <message>
-        <location filename="../gui/widgets/collapsible_section.py" line="234"/>
+        <location filename="../gui/widgets/collapsible_section.py" line="237"/>
         <source>Hide</source>
         <translation>Сакриј</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/collapsible_section.py" line="240"/>
+        <location filename="../gui/widgets/collapsible_section.py" line="243"/>
         <source>Show</source>
         <translation>Прикажи</translation>
     </message>
@@ -802,11 +802,11 @@ and assigns a new cycle identifier.</source>
         <location filename="../gui/tabs/settings_election.py" line="1671"/>
         <location filename="../gui/tabs/settings_election.py" line="1836"/>
         <location filename="../gui/tabs/settings_election.py" line="2029"/>
-        <location filename="../gui/tabs/settings_election.py" line="2726"/>
-        <location filename="../gui/tabs/settings_election.py" line="2837"/>
-        <location filename="../gui/tabs/settings_election.py" line="2930"/>
-        <location filename="../gui/tabs/settings_election.py" line="3061"/>
-        <location filename="../gui/tabs/settings_election.py" line="3071"/>
+        <location filename="../gui/tabs/settings_election.py" line="2763"/>
+        <location filename="../gui/tabs/settings_election.py" line="2874"/>
+        <location filename="../gui/tabs/settings_election.py" line="2967"/>
+        <location filename="../gui/tabs/settings_election.py" line="3098"/>
+        <location filename="../gui/tabs/settings_election.py" line="3108"/>
         <source>Error</source>
         <translation>Грешка</translation>
     </message>
@@ -1120,8 +1120,8 @@ Add them to Parliamentary groups? (Full names will be empty — fill them in bef
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="1201"/>
-        <location filename="../gui/tabs/settings_election.py" line="2660"/>
-        <location filename="../gui/tabs/settings_election.py" line="2757"/>
+        <location filename="../gui/tabs/settings_election.py" line="2697"/>
+        <location filename="../gui/tabs/settings_election.py" line="2794"/>
         <source>Import warnings</source>
         <translation>Упозорења при увозу</translation>
     </message>
@@ -1146,14 +1146,14 @@ Add them to Parliamentary groups? (Full names will be empty — fill them in bef
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="1249"/>
-        <location filename="../gui/tabs/settings_election.py" line="2518"/>
+        <location filename="../gui/tabs/settings_election.py" line="2555"/>
         <source>JMBG:</source>
         <translation>ЈМБГ:</translation>
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="1253"/>
-        <location filename="../gui/tabs/settings_election.py" line="2335"/>
-        <location filename="../gui/tabs/settings_election.py" line="2512"/>
+        <location filename="../gui/tabs/settings_election.py" line="2369"/>
+        <location filename="../gui/tabs/settings_election.py" line="2549"/>
         <source>Name:</source>
         <translation>Назив:</translation>
     </message>
@@ -1166,7 +1166,7 @@ Add them to Parliamentary groups? (Full names will be empty — fill them in bef
         <location filename="../gui/tabs/settings_election.py" line="1260"/>
         <location filename="../gui/tabs/settings_election.py" line="1869"/>
         <location filename="../gui/tabs/settings_election.py" line="1905"/>
-        <location filename="../gui/tabs/settings_election.py" line="2381"/>
+        <location filename="../gui/tabs/settings_election.py" line="2415"/>
         <source>Email:</source>
         <translation>Е-пошта:</translation>
     </message>
@@ -1201,36 +1201,78 @@ Add them to Parliamentary groups? (Full names will be empty — fill them in bef
         <translation>Претрага по ID, називу, типу, нивоу или е-пошти…</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2769"/>
+        <location filename="../gui/tabs/settings_election.py" line="2293"/>
+        <source>Candidate proposers</source>
+        <translation>Предлагачи кандидата</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2293"/>
+        <location filename="../gui/tabs/settings_election.py" line="2296"/>
+        <source>Add proposer</source>
+        <translation>Додај предлагача</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2294"/>
+        <location filename="../gui/tabs/settings_election.py" line="2297"/>
+        <source>Proposer ID</source>
+        <translation>ID предлагача</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2296"/>
+        <source>Lists and candidate proposers</source>
+        <translation>Листе и предлагачи кандидата</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2355"/>
+        <source>Proposer ID:</source>
+        <translation>ID предлагача:</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2368"/>
+        <source>Full proposer name</source>
+        <translation>Пун назив предлагача</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2449"/>
+        <source>New proposer</source>
+        <translation>Нови предлагач</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2474"/>
+        <source>Edit proposer {eid}</source>
+        <translation>Измена предлагача {eid}</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/settings_election.py" line="2806"/>
         <source>Existing entries</source>
         <translation>Постојећи уноси</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2772"/>
+        <location filename="../gui/tabs/settings_election.py" line="2809"/>
         <source>Currently {n_e_existing} list(s) and {n_c_existing} candidate(s) exist.
 {n_e} list(s) and {n_c} candidate(s) will be loaded from Excel.</source>
-        <translation>Тренутно постоји {n_e_existing} листа и {n_c_existing} кандидата.
-Из Excel-а ће бити учитано {n_e} листа и {n_c} кандидата.</translation>
+        <translation>Тренутно постоји {n_e_existing} предлагача и {n_c_existing} кандидата.
+Из Excel-а ће бити учитано {n_e} предлагача и {n_c} кандидата.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2780"/>
+        <location filename="../gui/tabs/settings_election.py" line="2817"/>
         <source>Add new (duplicates by ID/JMBG are skipped) or replace all?</source>
         <translation>Додати нове (дупликати по ИД/ЈМБГ се прескачу) или заменити све?</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2802"/>
+        <location filename="../gui/tabs/settings_election.py" line="2839"/>
         <source>Added {n_e} list(s) and {n_c} candidate(s).</source>
-        <translation>Додато {n_e} листа и {n_c} кандидата.</translation>
+        <translation>Додато {n_e} предлагача и {n_c} кандидата.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2808"/>
+        <location filename="../gui/tabs/settings_election.py" line="2845"/>
         <source>Replaced — loaded {n_e} list(s) and {n_c} candidate(s).</source>
-        <translation>Замењено — учитано {n_e} листа и {n_c} кандидата.</translation>
+        <translation>Замењено — учитано {n_e} предлагача и {n_c} кандидата.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2816"/>
+        <location filename="../gui/tabs/settings_election.py" line="2853"/>
         <source>Loaded {n_e} list(s) and {n_c} candidate(s).</source>
-        <translation>Учитано {n_e} листа и {n_c} кандидата.</translation>
+        <translation>Учитано {n_e} предлагача и {n_c} кандидата.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="412"/>
@@ -1347,7 +1389,7 @@ Add them to Parliamentary groups? (Full names will be empty — fill them in bef
     <message>
         <location filename="../gui/tabs/settings_election.py" line="1870"/>
         <location filename="../gui/tabs/settings_election.py" line="1906"/>
-        <location filename="../gui/tabs/settings_election.py" line="2384"/>
+        <location filename="../gui/tabs/settings_election.py" line="2418"/>
         <source>Phone:</source>
         <translation>Телефон:</translation>
     </message>
@@ -1386,10 +1428,10 @@ Add them to Parliamentary groups? (Full names will be empty — fill them in bef
         <location filename="../gui/tabs/settings_election.py" line="1664"/>
         <location filename="../gui/tabs/settings_election.py" line="1970"/>
         <location filename="../gui/tabs/settings_election.py" line="2022"/>
-        <location filename="../gui/tabs/settings_election.py" line="2636"/>
-        <location filename="../gui/tabs/settings_election.py" line="2710"/>
-        <location filename="../gui/tabs/settings_election.py" line="2739"/>
-        <location filename="../gui/tabs/settings_election.py" line="2830"/>
+        <location filename="../gui/tabs/settings_election.py" line="2673"/>
+        <location filename="../gui/tabs/settings_election.py" line="2747"/>
+        <location filename="../gui/tabs/settings_election.py" line="2776"/>
+        <location filename="../gui/tabs/settings_election.py" line="2867"/>
         <source>Excel files (*.xlsx)</source>
         <translation>Excel фајлови (*.xlsx)</translation>
     </message>
@@ -1408,8 +1450,8 @@ new cycle identifier. OIK/municipality identity is kept.</source>
         <location filename="../gui/tabs/settings_election.py" line="515"/>
         <location filename="../gui/tabs/settings_election.py" line="1618"/>
         <location filename="../gui/tabs/settings_election.py" line="1982"/>
-        <location filename="../gui/tabs/settings_election.py" line="2646"/>
-        <location filename="../gui/tabs/settings_election.py" line="2749"/>
+        <location filename="../gui/tabs/settings_election.py" line="2683"/>
+        <location filename="../gui/tabs/settings_election.py" line="2786"/>
         <source>Invalid file</source>
         <translation>Неисправан фајл</translation>
     </message>
@@ -1450,8 +1492,8 @@ Replace existing entries with the new ones?</source>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="1671"/>
         <location filename="../gui/tabs/settings_election.py" line="2029"/>
-        <location filename="../gui/tabs/settings_election.py" line="2837"/>
-        <location filename="../gui/tabs/settings_election.py" line="2930"/>
+        <location filename="../gui/tabs/settings_election.py" line="2874"/>
+        <location filename="../gui/tabs/settings_election.py" line="2967"/>
         <source>Cannot save: {e}</source>
         <translation>Не могу да сачувам: {e}</translation>
     </message>
@@ -1473,10 +1515,11 @@ Replace existing entries with the new ones?</source>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2104"/>
         <source>Options correspond to election types confirmed in step 1. Changing the level filters the lists in step 3.</source>
-        <translation>Опције одговарају врстама избора потврђеним у кораку 1. Промена нивоа филтрира листе у кораку 3.</translation>
+        <translation>Опције одговарају врстама избора потврђеним у кораку 1. Промена нивоа филтрира предлагаче у кораку 3.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2119"/>
+        <location filename="../gui/tabs/settings_election.py" line="2299"/>
         <source>Electoral lists</source>
         <translation>Изборне листе</translation>
     </message>
@@ -1487,6 +1530,7 @@ Replace existing entries with the new ones?</source>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2130"/>
         <location filename="../gui/tabs/settings_election.py" line="2193"/>
+        <location filename="../gui/tabs/settings_election.py" line="2299"/>
         <source>List ID</source>
         <translation>ID листе</translation>
     </message>
@@ -1522,6 +1566,7 @@ Replace existing entries with the new ones?</source>
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2152"/>
+        <location filename="../gui/tabs/settings_election.py" line="2299"/>
         <source>Add list</source>
         <translation>Додај листу</translation>
     </message>
@@ -1552,7 +1597,7 @@ Replace existing entries with the new ones?</source>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2194"/>
         <source>Search by name, JMBG or list…</source>
-        <translation>Претрага по имену, ЈМБГ или листи…</translation>
+        <translation>Претрага по имену, ЈМБГ или предлагачу…</translation>
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2205"/>
@@ -1565,77 +1610,77 @@ Replace existing entries with the new ones?</source>
         <translation>Сви нивои</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2321"/>
+        <location filename="../gui/tabs/settings_election.py" line="2353"/>
         <source>e.g. sns-parliamentary</source>
         <translation>нпр. sns-parliamentary</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2322"/>
+        <location filename="../gui/tabs/settings_election.py" line="2355"/>
         <source>List ID:</source>
         <translation>ID листе:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2334"/>
+        <location filename="../gui/tabs/settings_election.py" line="2368"/>
         <source>Full list name</source>
         <translation>Пун назив листе</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2343"/>
+        <location filename="../gui/tabs/settings_election.py" line="2377"/>
         <source>Type:</source>
         <translation>Тип:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2352"/>
+        <location filename="../gui/tabs/settings_election.py" line="2386"/>
         <source>Level:</source>
         <translation>Ниво:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2355"/>
+        <location filename="../gui/tabs/settings_election.py" line="2389"/>
         <source>Ordinal number on the ballot (e.g. 3)</source>
         <translation>Редни број на гласачком листићу (нпр. 3)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2357"/>
+        <location filename="../gui/tabs/settings_election.py" line="2391"/>
         <source>Ordinal no.:</source>
         <translation>Редни бр.:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2362"/>
+        <location filename="../gui/tabs/settings_election.py" line="2396"/>
         <source>(none — independent)</source>
         <translation>(нема — самосталан)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2373"/>
+        <location filename="../gui/tabs/settings_election.py" line="2407"/>
         <source>Linked to:</source>
         <translation>Повезано са:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2414"/>
+        <location filename="../gui/tabs/settings_election.py" line="2448"/>
         <source>New list</source>
         <translation>Нова листа</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2420"/>
+        <location filename="../gui/tabs/settings_election.py" line="2456"/>
         <source>Existing ID</source>
         <translation>Постојећи ID</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2421"/>
+        <location filename="../gui/tabs/settings_election.py" line="2457"/>
         <source>A list with ID &apos;{eid}&apos; already exists. Edit the existing one or use a different ID.</source>
         <translation>Листа са ID-ом &apos;{eid}&apos; већ постоји. Измените постојећу или употребите другачији ID.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2437"/>
+        <location filename="../gui/tabs/settings_election.py" line="2473"/>
         <source>Edit list {eid}</source>
         <translation>Измена листе {eid}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2564"/>
+        <location filename="../gui/tabs/settings_election.py" line="2601"/>
         <source>Edit candidate {name}</source>
         <translation>Измена кандидата {name}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2463"/>
+        <location filename="../gui/tabs/settings_election.py" line="2500"/>
         <source>Candidates exist</source>
         <translation>Постоје кандидати</translation>
     </message>
@@ -1782,7 +1827,7 @@ Replace existing entries with the new ones?</source>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2184"/>
         <source>filtered by selected list</source>
-        <translation>филтрирано изабраном листом</translation>
+        <translation>филтрирано изабраним предлагачем</translation>
     </message>
     <message>
         <location filename="../gui/tabs/settings_election.py" line="2209"/>
@@ -1795,43 +1840,43 @@ Replace existing entries with the new ones?</source>
         <translation>Извози тренутну листу кандидата у самосталан Excel фајл.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2465"/>
+        <location filename="../gui/tabs/settings_election.py" line="2502"/>
         <source>List &apos;{eid}&apos; is the proposer for {n} candidate(s). Remove both the list and linked candidates?</source>
-        <translation>Листа &apos;{eid}&apos; је предлагач за {n} кандидата. Уклонити листу и повезане кандидате?</translation>
+        <translation>Предлагач &apos;{eid}&apos; има {n} кандидата. Уклонити предлагача и повезане кандидате?</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2511"/>
+        <location filename="../gui/tabs/settings_election.py" line="2548"/>
         <source>Name of candidate</source>
         <translation>Име и презиме</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2515"/>
+        <location filename="../gui/tabs/settings_election.py" line="2552"/>
         <source>13 digits</source>
         <translation>13 цифара</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2521"/>
+        <location filename="../gui/tabs/settings_election.py" line="2558"/>
         <source>(select list)</source>
-        <translation>(изабери листу)</translation>
+        <translation>(изабери предлагача)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2533"/>
+        <location filename="../gui/tabs/settings_election.py" line="2570"/>
         <source>Proposer:</source>
         <translation>Предлагач:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2551"/>
+        <location filename="../gui/tabs/settings_election.py" line="2588"/>
         <source>New candidate</source>
         <translation>Нови кандидат</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2634"/>
+        <location filename="../gui/tabs/settings_election.py" line="2671"/>
         <source>Import lists from Excel</source>
         <translation>Увези листе из Excel-а</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2661"/>
-        <location filename="../gui/tabs/settings_election.py" line="2758"/>
+        <location filename="../gui/tabs/settings_election.py" line="2698"/>
+        <location filename="../gui/tabs/settings_election.py" line="2795"/>
         <source>Loaded with the following warnings:
 
 </source>
@@ -1840,82 +1885,82 @@ Replace existing entries with the new ones?</source>
 </translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2666"/>
+        <location filename="../gui/tabs/settings_election.py" line="2703"/>
         <source>Existing lists</source>
         <translation>Постојеће листе</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2668"/>
+        <location filename="../gui/tabs/settings_election.py" line="2705"/>
         <source>Currently {n_existing} list(s) exist.
 {n_new} list(s) will be loaded from Excel.</source>
         <translation>Тренутно постоји {n_existing} листа.
 Учитаће се {n_new} листа из Excel-а.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2673"/>
+        <location filename="../gui/tabs/settings_election.py" line="2710"/>
         <source>Add new (duplicates by ID are skipped) or replace all?</source>
         <translation>Додај нове (дупликати по ID-у се прескачу) или замени све?</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2675"/>
-        <location filename="../gui/tabs/settings_election.py" line="2782"/>
+        <location filename="../gui/tabs/settings_election.py" line="2712"/>
+        <location filename="../gui/tabs/settings_election.py" line="2819"/>
         <source>Add new</source>
         <translation>Додај нове</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2676"/>
-        <location filename="../gui/tabs/settings_election.py" line="2783"/>
+        <location filename="../gui/tabs/settings_election.py" line="2713"/>
+        <location filename="../gui/tabs/settings_election.py" line="2820"/>
         <source>Replace all</source>
         <translation>Замени све</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2677"/>
-        <location filename="../gui/tabs/settings_election.py" line="2784"/>
+        <location filename="../gui/tabs/settings_election.py" line="2714"/>
+        <location filename="../gui/tabs/settings_election.py" line="2821"/>
         <source>Cancel</source>
         <translation>Откажи</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2690"/>
+        <location filename="../gui/tabs/settings_election.py" line="2727"/>
         <source>Added {n} list(s).</source>
         <translation>Додато {n} листа.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2692"/>
+        <location filename="../gui/tabs/settings_election.py" line="2729"/>
         <source>Skipped {n} duplicate(s) by ID.</source>
         <translation>Прескочено {n} дупликата по ID-у.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2696"/>
+        <location filename="../gui/tabs/settings_election.py" line="2733"/>
         <source>Replaced — loaded {n} list(s).</source>
         <translation>Замењено — учитано {n} листа.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2701"/>
+        <location filename="../gui/tabs/settings_election.py" line="2738"/>
         <source>Loaded {n} list(s).</source>
         <translation>Учитано {n} листа.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2705"/>
+        <location filename="../gui/tabs/settings_election.py" line="2742"/>
         <source>Click &apos;Save settings&apos; to persist.</source>
         <translation>Кликните &apos;Сачувај поставке&apos; да трајно сачувате.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2710"/>
+        <location filename="../gui/tabs/settings_election.py" line="2747"/>
         <source>Save lists template</source>
         <translation>Сачувај шаблон листа</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2726"/>
+        <location filename="../gui/tabs/settings_election.py" line="2763"/>
         <source>Cannot save template: {e}</source>
         <translation>Не могу да сачувам шаблон: {e}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2728"/>
+        <location filename="../gui/tabs/settings_election.py" line="2765"/>
         <source>Template saved: {path}</source>
         <translation>Шаблон сачуван: {path}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2737"/>
+        <location filename="../gui/tabs/settings_election.py" line="2774"/>
         <source>Import candidacies from Excel</source>
         <translation>Увези кандидатуре из Excel-а</translation>
     </message>
@@ -1930,34 +1975,34 @@ Replace existing?</source>
         <translation type="vanished">Учитано {n_e} листа и {n_c} кандидата из {fname}.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2828"/>
+        <location filename="../gui/tabs/settings_election.py" line="2865"/>
         <source>Export candidacies to Excel</source>
         <translation>Извези кандидатуре у Excel</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2842"/>
+        <location filename="../gui/tabs/settings_election.py" line="2879"/>
         <source>Exported {n_e} list(s) and {n_c} candidate(s) to {path}</source>
-        <translation>Извезено {n_e} листа и {n_c} кандидата у {path}</translation>
+        <translation>Извезено {n_e} предлагача и {n_c} кандидата у {path}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2923"/>
+        <location filename="../gui/tabs/settings_election.py" line="2960"/>
         <source>Configuration is incomplete:
   • </source>
         <translation>Конфигурација није потпуна:
   • </translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2933"/>
+        <location filename="../gui/tabs/settings_election.py" line="2970"/>
         <source>Election configuration saved.</source>
         <translation>Изборна конфигурација је сачувана.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2959"/>
+        <location filename="../gui/tabs/settings_election.py" line="2996"/>
         <source>New election cycle</source>
         <translation>Нови изборни циклус</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="2961"/>
+        <location filename="../gui/tabs/settings_election.py" line="2998"/>
         <source>This will:
   1. Save a backup of the current cycle
   2. Delete all output files (parties, submitted, summary tables, decisions)
@@ -1976,12 +2021,12 @@ OIK/municipality identity is kept. Continue?</source>
 Идентитет ОИК/општине се задржава. Наставити?</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="3061"/>
+        <location filename="../gui/tabs/settings_election.py" line="3098"/>
         <source>Cannot save reset settings: {e}</source>
         <translation>Не могу да сачувам ресетоване поставке: {e}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="3071"/>
+        <location filename="../gui/tabs/settings_election.py" line="3108"/>
         <source>Cannot reset password: {e}</source>
         <translation>Не могу да ресетујем лозинку: {e}</translation>
     </message>
@@ -2004,7 +2049,7 @@ Continue?</source>
         <translation type="vanished">Не могу да сачувам нови UUID: {e}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/settings_election.py" line="3084"/>
+        <location filename="../gui/tabs/settings_election.py" line="3121"/>
         <source>New election cycle started. Backup: {status}</source>
         <translation>Нови изборни циклус је покренут. Резервна копија: {status}</translation>
     </message>
@@ -2254,7 +2299,7 @@ Continue?</source>
 <context>
     <name>IzmeneFeature</name>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="353"/>
+        <location filename="../gui/tabs/izmene.py" line="354"/>
         <source>5. Amendment decisions</source>
         <translation>5. Решења о изменама</translation>
     </message>
@@ -2263,33 +2308,33 @@ Continue?</source>
         <translation type="vanished">Евидентиране измене (после рока РИК)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="454"/>
-        <location filename="../gui/tabs/izmene.py" line="510"/>
+        <location filename="../gui/tabs/izmene.py" line="455"/>
+        <location filename="../gui/tabs/izmene.py" line="511"/>
         <source>BM</source>
         <translation>БМ</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="454"/>
+        <location filename="../gui/tabs/izmene.py" line="455"/>
         <source>Function</source>
         <translation>Функција</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="454"/>
+        <location filename="../gui/tabs/izmene.py" line="455"/>
         <source>Old</source>
         <translation>Стари</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="455"/>
+        <location filename="../gui/tabs/izmene.py" line="456"/>
         <source>New</source>
         <translation>Нови</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="455"/>
+        <location filename="../gui/tabs/izmene.py" line="456"/>
         <source>Place</source>
         <translation>Место</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="451"/>
+        <location filename="../gui/tabs/izmene.py" line="452"/>
         <source>Party</source>
         <translation>Странка</translation>
     </message>
@@ -2298,140 +2343,145 @@ Continue?</source>
         <translation type="vanished">Датум</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="456"/>
-        <location filename="../gui/tabs/izmene.py" line="512"/>
+        <location filename="../gui/tabs/izmene.py" line="457"/>
+        <location filename="../gui/tabs/izmene.py" line="513"/>
         <source>Generated</source>
         <translation>Генерисано</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="538"/>
+        <location filename="../gui/tabs/izmene.py" line="539"/>
         <source>→ Corrections tab</source>
         <translation>→ Картица корекција</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="540"/>
+        <location filename="../gui/tabs/izmene.py" line="541"/>
         <source>Open Corrections tab with this person&apos;s JMBG pre-filled in the search</source>
         <translation>Отвори картицу корекција са претходно попуњеним ЈМБГ овог лица</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="549"/>
+        <location filename="../gui/tabs/izmene.py" line="550"/>
         <source>Refresh</source>
         <translation>Освежи</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="450"/>
+        <location filename="../gui/tabs/izmene.py" line="451"/>
         <source>List</source>
-        <translation>Листа</translation>
+        <translation>Предлагач</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="201"/>
+        <location filename="../gui/tabs/izmene.py" line="202"/>
         <source>Replacement (member/chairman, чл. 41 ст. 1)</source>
         <translation>Замена члана/председника (чл. 41 ст. 1)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="204"/>
+        <location filename="../gui/tabs/izmene.py" line="205"/>
         <source>Data correction (same person)</source>
         <translation>Исправка података (исто лице)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="207"/>
+        <location filename="../gui/tabs/izmene.py" line="208"/>
         <source>Chairman cessation (чл. 41 ст. 2)</source>
         <translation>Престанак функције председника (чл. 41 ст. 2)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="505"/>
+        <location filename="../gui/tabs/izmene.py" line="506"/>
         <source>Cessation of function (чл. 15, cross-municipality)</source>
         <translation>Престанак функције (чл. 15, укрштено постављење)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="509"/>
+        <location filename="../gui/tabs/izmene.py" line="510"/>
         <source>Name</source>
         <translation>Име</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="511"/>
+        <location filename="../gui/tabs/izmene.py" line="512"/>
         <source>Other appointment</source>
         <translation>Друго постављење</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="567"/>
+        <location filename="../gui/tabs/izmene.py" line="568"/>
         <source>#{n}</source>
         <translation>#{n}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="685"/>
+        <location filename="../gui/tabs/izmene.py" line="686"/>
         <source>{n} change(s) since RIK cut-off.</source>
         <translation>{n} измена(е) после рока РИК.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="686"/>
+        <location filename="../gui/tabs/izmene.py" line="687"/>
         <source>No post-RIK changes recorded.</source>
         <translation>Нема евидентираних измена после рока РИК.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="781"/>
-        <location filename="../gui/tabs/izmene.py" line="839"/>
+        <location filename="../gui/tabs/izmene.py" line="782"/>
+        <location filename="../gui/tabs/izmene.py" line="840"/>
         <source>— click a row above to select a BM —</source>
         <translation>— изаберите ред изнад да одаберете БМ —</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="819"/>
+        <location filename="../gui/tabs/izmene.py" line="820"/>
         <source>Select a row in the changes table to choose a BM. Original decision number and date are derived automatically.</source>
         <translation>Изаберите ред у табели измена да одаберете БМ. Број оригиналног решења и датум се одређују аутоматски.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="834"/>
+        <location filename="../gui/tabs/izmene.py" line="835"/>
         <source>Resolution details</source>
         <translation>Детаљи решења</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="841"/>
+        <location filename="../gui/tabs/izmene.py" line="842"/>
         <source>Polling station:</source>
         <translation>Бирачко место:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="844"/>
+        <location filename="../gui/tabs/izmene.py" line="845"/>
         <source>Original decision number:</source>
         <translation>Број оригиналног решења:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="847"/>
+        <location filename="../gui/tabs/izmene.py" line="848"/>
         <source>Original decision date:</source>
         <translation>Датум оригиналног решења:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="850"/>
+        <location filename="../gui/tabs/izmene.py" line="851"/>
         <source>Amendment sequence:</source>
         <translation>Редни број измене:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="857"/>
+        <location filename="../gui/tabs/izmene.py" line="858"/>
         <source>Date of the amendment decision</source>
         <translation>Датум решења о измени</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="859"/>
+        <location filename="../gui/tabs/izmene.py" line="860"/>
         <source>Amendment date:</source>
         <translation>Датум измене:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="864"/>
+        <location filename="../gui/tabs/izmene.py" line="865"/>
         <source>Legal basis (Правни основ)</source>
         <translation>Правни основ</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="880"/>
+        <location filename="../gui/tabs/izmene.py" line="881"/>
         <source>Replaces the &apos;На основу…&apos; paragraph when non-empty. Saved per composition type.</source>
         <translation>Замењује пасус &apos;На основу…&apos; када није празно. Чува се по типу састава.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="889"/>
-        <location filename="../gui/tabs/izmene.py" line="972"/>
+        <location filename="../gui/tabs/izmene.py" line="890"/>
+        <location filename="../gui/tabs/izmene.py" line="986"/>
         <source>Reset to default</source>
         <translation>Врати на подразумевано</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="992"/>
+        <location filename="../gui/tabs/izmene.py" line="964"/>
+        <source>This reasoning still names only electoral-list submitters, but a presidential election&apos;s members are proposed by candidate proposers. Click &apos;Reset to default&apos; or correct the text.</source>
+        <translation>Ово образложење помиње само подносиоце изборних листа, а на председничким изборима чланове предлажу предлагачи кандидата. Кликните „Врати на подразумевано“ или исправите текст.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tabs/izmene.py" line="1006"/>
         <source>Open decisions folder…</source>
         <translation>Отвори фасциклу решења…</translation>
     </message>
@@ -2440,7 +2490,7 @@ Continue?</source>
         <translation type="vanished">Решења о давању овлашћења члана Комисије</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="911"/>
+        <location filename="../gui/tabs/izmene.py" line="912"/>
         <source>Делегирано — овлашћено лице</source>
         <translation>Делегирано — овлашћено лице</translation>
     </message>
@@ -2449,7 +2499,7 @@ Continue?</source>
         <translation type="vanished">Непосредно — председник ОИК</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="897"/>
+        <location filename="../gui/tabs/izmene.py" line="898"/>
         <source>Овлашћење</source>
         <translation>Овлашћење</translation>
     </message>
@@ -2458,22 +2508,22 @@ Continue?</source>
         <translation type="vanished">ко потписује решења о изменама</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="914"/>
+        <location filename="../gui/tabs/izmene.py" line="915"/>
         <source>Off = Непосредно — председник ОИК signs directly, no authorized-person details needed below.</source>
         <translation>Искључено = Непосредно — председник ОИК потписује директно, детаљи овлашћеног лица испод нису потребни.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="919"/>
+        <location filename="../gui/tabs/izmene.py" line="920"/>
         <source>Off: Непосредно — председник ОИК</source>
         <translation>Искључено: Непосредно — председник ОИК</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="931"/>
+        <location filename="../gui/tabs/izmene.py" line="932"/>
         <source>Number of the authorization decision</source>
         <translation>Број решења о овлашћењу</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="933"/>
+        <location filename="../gui/tabs/izmene.py" line="934"/>
         <source>Authorization number:</source>
         <translation>Бр. одлуке о овлашћивању:</translation>
     </message>
@@ -2486,52 +2536,52 @@ Continue?</source>
         <translation type="vanished">Датум овлашћивања (у генитиву)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="936"/>
+        <location filename="../gui/tabs/izmene.py" line="937"/>
         <source>Date of authorization</source>
         <translation>Датум овлашћивања</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="938"/>
+        <location filename="../gui/tabs/izmene.py" line="939"/>
         <source>Authorization date:</source>
         <translation>Датум овлашћивања:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="941"/>
+        <location filename="../gui/tabs/izmene.py" line="942"/>
         <source>e.g. Ивана Тешић</source>
         <translation>нпр. Ивана Тешић</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="942"/>
+        <location filename="../gui/tabs/izmene.py" line="943"/>
         <source>Full name of the authorized person (nominative)</source>
         <translation>Пуно име овлашћеног лица (номинатив)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="944"/>
+        <location filename="../gui/tabs/izmene.py" line="945"/>
         <source>Authorized person:</source>
         <translation>Овлашћено лице:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="947"/>
+        <location filename="../gui/tabs/izmene.py" line="948"/>
         <source>e.g. заменик председника</source>
         <translation>нпр. заменик председника</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="948"/>
+        <location filename="../gui/tabs/izmene.py" line="949"/>
         <source>Role of the authorized person in OIK (lowercase)</source>
         <translation>Функција овлашћеног лица у ОИК (мала слова)</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="950"/>
+        <location filename="../gui/tabs/izmene.py" line="951"/>
         <source>Role in OIK:</source>
         <translation>Функција у ОИК:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="959"/>
+        <location filename="../gui/tabs/izmene.py" line="960"/>
         <source>Образложење paragraphs</source>
         <translation>Пасуси образложења</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="969"/>
+        <location filename="../gui/tabs/izmene.py" line="983"/>
         <source>+ Add paragraph</source>
         <translation>+ Додај параграф</translation>
     </message>
@@ -2572,79 +2622,79 @@ Continue?</source>
         <translation type="vanished">Генериши решење о измени…</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1031"/>
+        <location filename="../gui/tabs/izmene.py" line="1045"/>
         <source>Amendments unavailable — generate decisions first (tab 4. Decisions).</source>
         <translation>Измене нису доступне — прво генеришите решења (таб 4. Решења).</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1035"/>
+        <location filename="../gui/tabs/izmene.py" line="1049"/>
         <source>Amendments unavailable — confirm submission to RIK first (tab 4. Decisions → &apos;Submitted to RIK&apos; button).</source>
         <translation>Измене нису доступне — прво потврдите предају РИК-у (таб 4. Решења → дугме &apos;Предато РИК-у&apos;).</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1075"/>
-        <location filename="../gui/tabs/izmene.py" line="1132"/>
+        <location filename="../gui/tabs/izmene.py" line="1089"/>
+        <location filename="../gui/tabs/izmene.py" line="1146"/>
         <source>Cannot save: {e}</source>
         <translation>Не могу да сачувам: {e}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1154"/>
+        <location filename="../gui/tabs/izmene.py" line="1168"/>
         <source>Cannot save образложење: {e}</source>
         <translation>Не могу да сачувам образложење: {e}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1234"/>
+        <location filename="../gui/tabs/izmene.py" line="1248"/>
         <source>Reset образложење</source>
         <translation>Поништи образложење</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1235"/>
+        <location filename="../gui/tabs/izmene.py" line="1249"/>
         <source>Reset all paragraphs to the built-in defaults for this composition type?</source>
         <translation>Вратити све пасусе на подразумеване вредности за овај тип састава?</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1257"/>
-        <location filename="../gui/tabs/izmene.py" line="1544"/>
+        <location filename="../gui/tabs/izmene.py" line="1271"/>
+        <location filename="../gui/tabs/izmene.py" line="1563"/>
         <source>Fill in: {fields}</source>
         <translation>Попуните: {fields}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1543"/>
+        <location filename="../gui/tabs/izmene.py" line="1562"/>
         <source>Missing information</source>
         <translation>Недостаје податак</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1573"/>
+        <location filename="../gui/tabs/izmene.py" line="1592"/>
         <source>No BM selected</source>
         <translation>Није изабрано БМ</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1574"/>
+        <location filename="../gui/tabs/izmene.py" line="1593"/>
         <source>Click a row in the changes table to select a polling station.</source>
         <translation>Кликните на ред у табели измена да изаберете бирачко место.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1586"/>
+        <location filename="../gui/tabs/izmene.py" line="1605"/>
         <source>Missing configuration</source>
         <translation>Недостаје конфигурација</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1587"/>
+        <location filename="../gui/tabs/izmene.py" line="1606"/>
         <source>Municipality name is not set. Fill in OIK Settings before generating.</source>
         <translation>Назив општине није подешен. Попуните Поставке ИК пре генерисања.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1598"/>
+        <location filename="../gui/tabs/izmene.py" line="1617"/>
         <source>No changes</source>
         <translation>Нема промена</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1599"/>
+        <location filename="../gui/tabs/izmene.py" line="1618"/>
         <source>No replacements recorded for BM {bm} in the corrections log. Make changes in the Corrections tab first.</source>
         <translation>У дневнику корекција нема евидентираних замена за БМ {bm}. Прво направите измене у картици корекција.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1614"/>
+        <location filename="../gui/tabs/izmene.py" line="1633"/>
         <source>Authorization number</source>
         <translation>Број овлашћења</translation>
     </message>
@@ -2653,22 +2703,22 @@ Continue?</source>
         <translation type="vanished">Датум овлашћења</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1615"/>
+        <location filename="../gui/tabs/izmene.py" line="1634"/>
         <source>Authorized person</source>
         <translation>Овлашћено лице</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1616"/>
+        <location filename="../gui/tabs/izmene.py" line="1635"/>
         <source>Role in OIK</source>
         <translation>Улога у ОИК</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1622"/>
+        <location filename="../gui/tabs/izmene.py" line="1641"/>
         <source>Missing authorization fields</source>
         <translation>Недостају поља овлашћења</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1623"/>
+        <location filename="../gui/tabs/izmene.py" line="1642"/>
         <source>Authorization is enabled but these fields are empty:
   • {fields}
 
@@ -2679,13 +2729,13 @@ Fill them in or select &apos;Непосредно&apos; above.</source>
 Попуните их или изаберите &apos;Непосредно&apos; изнад.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1555"/>
-        <location filename="../gui/tabs/izmene.py" line="1663"/>
+        <location filename="../gui/tabs/izmene.py" line="1574"/>
+        <location filename="../gui/tabs/izmene.py" line="1682"/>
         <source>Generation error</source>
         <translation>Грешка при генерисању</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="898"/>
+        <location filename="../gui/tabs/izmene.py" line="899"/>
         <source>ко потписује сва решења — стална, проширена, измене и престанак функције</source>
         <translation>ко потписује сва решења — стална, проширена, измене и престанак функције</translation>
     </message>
@@ -2694,61 +2744,61 @@ Fill them in or select &apos;Непосредно&apos; above.</source>
         <translation type="vanished">Извези решења…</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="994"/>
+        <location filename="../gui/tabs/izmene.py" line="1008"/>
         <source>Copies every decision of this type to your export folder and opens it.</source>
         <translation>Копира сва решења ове врсте у вашу фасциклу за извоз и отвара је.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1004"/>
+        <location filename="../gui/tabs/izmene.py" line="1018"/>
         <source>Refresh checks</source>
         <translation>Освежи провере</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1007"/>
+        <location filename="../gui/tabs/izmene.py" line="1021"/>
         <source>Run</source>
         <translation>Покрени</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1008"/>
+        <location filename="../gui/tabs/izmene.py" line="1022"/>
         <source>Generate the decision for the selected change</source>
         <translation>Генерише решење за изабрану измену</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1560"/>
-        <location filename="../gui/tabs/izmene.py" line="1674"/>
+        <location filename="../gui/tabs/izmene.py" line="1579"/>
+        <location filename="../gui/tabs/izmene.py" line="1693"/>
         <source>Decision saved: &lt;b&gt;{name}&lt;/b&gt;</source>
         <translation>Решење сачувано: &lt;b&gt;{name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1564"/>
-        <location filename="../gui/tabs/izmene.py" line="1677"/>
+        <location filename="../gui/tabs/izmene.py" line="1583"/>
+        <location filename="../gui/tabs/izmene.py" line="1696"/>
         <source>Generated: {name}</source>
         <translation>Генерисано: {name}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1698"/>
+        <location filename="../gui/tabs/izmene.py" line="1717"/>
         <source>Export</source>
         <translation>Извоз</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1699"/>
+        <location filename="../gui/tabs/izmene.py" line="1718"/>
         <source>Copied {n} of {total} decisions. Close any that are open in Word and check that the export folder is reachable, then try again.</source>
         <translation>Копирано {n} од {total} решења. Затворите она која су отворена у Word-у и проверите да је фасцикла за извоз доступна, па покушајте поново.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1718"/>
+        <location filename="../gui/tabs/izmene.py" line="1737"/>
         <source>Folder</source>
         <translation>Фасцикла</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1719"/>
+        <location filename="../gui/tabs/izmene.py" line="1738"/>
         <source>Output folder:
 {folder}</source>
         <translation>Излазна фасцикла:
 {folder}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/izmene.py" line="1723"/>
+        <location filename="../gui/tabs/izmene.py" line="1742"/>
         <source>Opened folder: {folder}</source>
         <translation>Отворена фасцикла: {folder}</translation>
     </message>
@@ -4476,8 +4526,8 @@ cannot be re-run — corrections go through the Amendments tab.</source>
     <message>
         <location filename="../gui/tabs/phase3.py" line="556"/>
         <location filename="../gui/tabs/phase3.py" line="613"/>
-        <location filename="../gui/tabs/phase3.py" line="1242"/>
-        <location filename="../gui/tabs/phase3.py" line="1357"/>
+        <location filename="../gui/tabs/phase3.py" line="1244"/>
+        <location filename="../gui/tabs/phase3.py" line="1359"/>
         <source>Error</source>
         <translation>Грешка</translation>
     </message>
@@ -4488,17 +4538,17 @@ cannot be re-run — corrections go through the Amendments tab.</source>
         <translation>Не могу да сачувам: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1053"/>
+        <location filename="../gui/tabs/phase3.py" line="1055"/>
         <source>Decisions submitted to RIK. Corrections go through the Amendments tab.</source>
         <translation>Решења предата РИК-у. Исправке иду кроз таб Измене.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1074"/>
+        <location filename="../gui/tabs/phase3.py" line="1076"/>
         <source>Consolidated table does not exist. Run Phase 2.</source>
         <translation>Збирна табела не постоји. Покрените Фазу 2.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1063"/>
+        <location filename="../gui/tabs/phase3.py" line="1065"/>
         <source>{name} was changed outside the application since it was last verified ({when}). Resolve in Corrections before generating decisions.</source>
         <translation>{name} је измењен изван апликације од последње провере ({when}). Решите у Корекцијама пре генерисања решења.</translation>
     </message>
@@ -4527,37 +4577,37 @@ cannot be re-run — corrections go through the Amendments tab.</source>
         <translation type="vanished">Размак текста после:</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1089"/>
+        <location filename="../gui/tabs/phase3.py" line="1091"/>
         <source>{n} slot(s) not filled. Edit via Phase 2.5 or mark as chief appointment before generating decisions.</source>
         <translation>{n} места нису попуњена. Уредите кроз Фазу 2.5 или означите као именовање начелником пре генерисања решења.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1102"/>
+        <location filename="../gui/tabs/phase3.py" line="1104"/>
         <source>Pre-flight has {n} {error_word}.</source>
         <translation>Прелиминарне провере имају {n} {error_word}.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1107"/>
+        <location filename="../gui/tabs/phase3.py" line="1109"/>
         <source>Pre-flight: {n} warning(s). You can run Phase 3.</source>
         <translation>Прелиминарне провере: {n} упозорење/а. Можете покренути Фазу 3.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1111"/>
+        <location filename="../gui/tabs/phase3.py" line="1113"/>
         <source>All checks passed. You can run Phase 3.</source>
         <translation>Све провере прошле. Можете покренути Фазу 3.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1131"/>
+        <location filename="../gui/tabs/phase3.py" line="1133"/>
         <source>No data in the consolidated table.</source>
         <translation>Нема података у збирној табели.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1177"/>
+        <location filename="../gui/tabs/phase3.py" line="1179"/>
         <source>Decisions edited by hand</source>
         <translation>Решења мењана ручно</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1179"/>
+        <location filename="../gui/tabs/phase3.py" line="1181"/>
         <source>{n} decision(s) were changed after they were generated (e.g. edited in Word):
 
 {names}
@@ -4570,22 +4620,22 @@ Overwrite them with freshly generated ones, or keep your edits?</source>
 Да ли да их замените новогенерисаним или да задржите своје измене?</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1183"/>
+        <location filename="../gui/tabs/phase3.py" line="1185"/>
         <source>Overwrite all</source>
         <translation>Пресними све</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1184"/>
+        <location filename="../gui/tabs/phase3.py" line="1186"/>
         <source>Keep edited</source>
         <translation>Задржи измењена</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1227"/>
+        <location filename="../gui/tabs/phase3.py" line="1229"/>
         <source>Phase 3 completed with {n} {error_word}.</source>
         <translation>Фаза 3 завршена са {n} {error_word}.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1231"/>
+        <location filename="../gui/tabs/phase3.py" line="1233"/>
         <source>Generated {n} decision(s) with {w} warning(s).</source>
         <translation>Генерисано {n} решење(а) са {w} упозорење(а).</translation>
     </message>
@@ -4594,47 +4644,47 @@ Overwrite them with freshly generated ones, or keep your edits?</source>
         <translation type="vanished">Готово! Генерисано {n} решење(а) у resenja\.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1235"/>
+        <location filename="../gui/tabs/phase3.py" line="1237"/>
         <source>Done! Generated {n} decision(s).</source>
         <translation>Готово! Генерисано {n} решења.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1243"/>
+        <location filename="../gui/tabs/phase3.py" line="1245"/>
         <source>Unexpected error: {error}</source>
         <translation>Неочекивана грешка: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1262"/>
+        <location filename="../gui/tabs/phase3.py" line="1264"/>
         <source>File changed outside the application — see Corrections.</source>
         <translation>Фајл је измењен изван апликације — погледајте Корекције.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1275"/>
+        <location filename="../gui/tabs/phase3.py" line="1277"/>
         <source>{n} of {total} members have email</source>
         <translation>{n} од {total} чланова имају е-пошту</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1277"/>
+        <location filename="../gui/tabs/phase3.py" line="1279"/>
         <source>{n} without</source>
         <translation>{n} без е-поште</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1292"/>
+        <location filename="../gui/tabs/phase3.py" line="1294"/>
         <source>{name} was changed outside the application — resolve in Corrections before sending.</source>
         <translation>{name} је измењен изван апликације — решите у Корекцијама пре слања.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1299"/>
+        <location filename="../gui/tabs/phase3.py" line="1301"/>
         <source>No members with email.</source>
         <translation>Нема чланова са е-поштом.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1338"/>
+        <location filename="../gui/tabs/phase3.py" line="1340"/>
         <source>Missing files</source>
         <translation>Недостају фајлови</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1339"/>
+        <location filename="../gui/tabs/phase3.py" line="1341"/>
         <source>The following decision files were not found:
 {files}
 
@@ -4645,12 +4695,12 @@ Run Phase 3 first, then send.</source>
 Прво покрените Фазу 3, затим шаљите.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1353"/>
+        <location filename="../gui/tabs/phase3.py" line="1355"/>
         <source>Email client unavailable</source>
         <translation>Мејл клијент није доступан</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1357"/>
+        <location filename="../gui/tabs/phase3.py" line="1359"/>
         <source>Error creating drafts:
 
 {error}</source>
@@ -4659,12 +4709,12 @@ Run Phase 3 first, then send.</source>
 {error}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1365"/>
+        <location filename="../gui/tabs/phase3.py" line="1367"/>
         <source>Drafts — partial</source>
         <translation>нацрти — делимично</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1366"/>
+        <location filename="../gui/tabs/phase3.py" line="1368"/>
         <source>Created {ok} draft(s), {n_failed} failed:
 
 {details}</source>
@@ -4673,22 +4723,22 @@ Run Phase 3 first, then send.</source>
 {details}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1368"/>
+        <location filename="../gui/tabs/phase3.py" line="1370"/>
         <source>Created {ok} draft(s); {n_failed} failed.</source>
         <translation>Креирано {ok} нацрт(а); {n_failed} није успело.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1371"/>
+        <location filename="../gui/tabs/phase3.py" line="1373"/>
         <source>Created {n} draft(s) for members. Review before sending.</source>
         <translation>Креирано {n} нацрт(а) за чланове. Прегледати пре слања.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1389"/>
+        <location filename="../gui/tabs/phase3.py" line="1391"/>
         <source>Submit decisions to RIK</source>
         <translation>Предај решења РИК-у</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1391"/>
+        <location filename="../gui/tabs/phase3.py" line="1393"/>
         <source>By checking this action you confirm that the decisions have been submitted to RIK.
 
 After this step:
@@ -4709,37 +4759,37 @@ This action is reversible only if no amendment decisions have been issued.</sour
 Ова акција може бити опозвана само ако нису издата решења о измени.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1399"/>
+        <location filename="../gui/tabs/phase3.py" line="1401"/>
         <source>I understand — decisions have been submitted to RIK</source>
         <translation>Разумем — решења су предата РИК-у</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1400"/>
+        <location filename="../gui/tabs/phase3.py" line="1402"/>
         <source>Confirm</source>
         <translation>Потврди</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1401"/>
+        <location filename="../gui/tabs/phase3.py" line="1403"/>
         <source>Cancel</source>
         <translation>Откажи</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1421"/>
+        <location filename="../gui/tabs/phase3.py" line="1423"/>
         <source>Cannot withdraw</source>
         <translation>Не може се повући</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1422"/>
+        <location filename="../gui/tabs/phase3.py" line="1424"/>
         <source>Amendment decisions exist. The submission cannot be withdrawn.</source>
         <translation>Решења о измени постоје. Предаја не може бити повучена.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1426"/>
+        <location filename="../gui/tabs/phase3.py" line="1428"/>
         <source>Withdraw RIK submission</source>
         <translation>Повуци предају РИК-у</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1427"/>
+        <location filename="../gui/tabs/phase3.py" line="1429"/>
         <source>Do you want to withdraw the &apos;Submitted to RIK&apos; status?
 
 Phase 3 will become available again.</source>
@@ -4748,17 +4798,17 @@ Phase 3 will become available again.</source>
 Фаза 3 ће поново постати доступна.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1433"/>
+        <location filename="../gui/tabs/phase3.py" line="1435"/>
         <source>&apos;Submitted to RIK&apos; status has been withdrawn.</source>
         <translation>Статус &apos;Предато РИК-у&apos; је повучен.</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1445"/>
+        <location filename="../gui/tabs/phase3.py" line="1447"/>
         <source>Could not open the folder. It is at: {path}</source>
         <translation>Фасцикла није могла да се отвори. Налази се на: {path}</translation>
     </message>
     <message>
-        <location filename="../gui/tabs/phase3.py" line="1448"/>
+        <location filename="../gui/tabs/phase3.py" line="1450"/>
         <source>Opened folder: {path}</source>
         <translation>Отворена фасцикла: {path}</translation>
     </message>
@@ -4785,12 +4835,12 @@ Phase 3 will become available again.</source>
     <name>PrestanakPanel</name>
     <message>
         <source>This decision covers чл. 15 of the Law on the Election of Members of Parliament: the same person cannot be appointed to two election-administration bodies. Because electoral lists are submitted at the national level, the same person can be proposed for the extended composition in several municipalities at once — something this municipality&apos;s own application cannot detect by itself (each municipality only sees its own data). Enter the facts by hand, based on notice from the Republic Election Commission or the list submitter.</source>
-        <translation type="vanished">Ово решење покрива чл. 15 Закона о избору народних посланика: исто лице се не може именовати у два органа за спровођење избора. Пошто изборну листу подноси на националном нивоу, иста особа може бити предложена за проширени састав у више општина истовремено — нешто што ова општинска апликација не може сама да открије (свака општина види само своје податке). Унесите чињенице ручно, на основу обавештења Републичке изборне комисије или подносиоца листе.</translation>
+        <translation>Ово решење покрива чл. 15 Закона о избору народних посланика: исто лице се не може именовати у два органа за спровођење избора. Пошто изборну листу подноси на националном нивоу, иста особа може бити предложена за проширени састав у више општина истовремено — нешто што ова општинска апликација не може сама да открије (свака општина види само своје податке). Унесите чињенице ручно, на основу обавештења Републичке изборне комисије или предлагача.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/prestanak_panel.py" line="64"/>
         <source>This decision covers чл. 15 of the Law on the Election of Members of Parliament: the same person cannot be appointed to two election-administration bodies. Because electoral lists are submitted at the national level, the same person can be proposed for the extended composition in several municipalities at once — something this municipality&apos;s own application cannot detect by itself (each municipality only sees its own data). Select the flagged person on the left to pre-fill what&apos;s known; fill in the rest from the Republic Election Commission&apos;s notice or the list submitter.</source>
-        <translation>Ово решење покрива чл. 15 Закона о избору народних посланика: исто лице не може бити именовано у два органа за спровођење избора. Пошто се изборне листе подносе на републичком нивоу, иста особа може бити предложена за проширени састав у више општина истовремено — нешто што апликација ове општине не може сама да открије (свака општина види само своје податке). Изаберите означену особу са леве стране да бисте унапред попунили познате податке; остало унесите на основу обавештења Републичке изборне комисије или подносиоца листе.</translation>
+        <translation>Ово решење покрива чл. 15 Закона о избору народних посланика: исто лице не може бити именовано у два органа за спровођење избора. Пошто се изборне листе подносе и кандидати предлажу на републичком нивоу, иста особа може бити предложена за проширени састав у више општина истовремено — нешто што апликација ове општине не може сама да открије (свака општина види само своје податке). Изаберите означену особу са леве стране да бисте унапред попунили познате податке; остало унесите на основу обавештења Републичке изборне комисије или предлагача.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/prestanak_panel.py" line="84"/>
@@ -4981,15 +5031,15 @@ Phase 3 will become available again.</source>
     <message>
         <location filename="../gui/tabs/phase1.py" line="636"/>
         <source>Candidate List Generation</source>
-        <translation>Генерисање листа кандидата</translation>
+        <translation>Генерисање фајлова за предлагаче</translation>
     </message>
     <message>
         <location filename="../gui/tabs/phase1.py" line="641"/>
         <source>Generates one .xlsx file per list from the candidacies registry
 (Elections → Candidates). Each list file contains rows for
 Member + Deputy member for each polling station.</source>
-        <translation>Генерише по један .xlsx фајл за сваку листу из регистра кандидатура
-(Избори → Кандидати). Свака датотека листе садржи редове за
+        <translation>Генерише по један .xlsx фајл за сваког предлагача из регистра кандидатура
+(Избори → Кандидати). Свака датотека предлагача садржи редове за
 Члан + Заменик члана за свако бирачко место.</translation>
     </message>
     <message>
@@ -5013,12 +5063,12 @@ Member + Deputy member for each polling station.</source>
     <message>
         <location filename="../gui/tabs/phase1.py" line="661"/>
         <source>Send to lists. Creates email drafts per list with the corresponding .xlsx as attachment. Uses the email client selected in OIK Settings → System.</source>
-        <translation>Пошаљи листама. Прави нацрте е-поште по листи са одговарајућим .xlsx у прилогу. Користи мejл клијент изабран у Поставке ИК → Систем.</translation>
+        <translation>Пошаљи предлагачима. Прави нацрте е-поште по предлагачу са одговарајућим .xlsx у прилогу. Користи мejл клијент изабран у Поставке ИК → Систем.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/phase1.py" line="668"/>
         <source>No list has a valid email address — no drafts created.</source>
-        <translation>Нема ниједне листе са валидном е-поштом — нацрти нису креирани.</translation>
+        <translation>Ниједан предлагач нема валидну е-пошту — нацрти нису креирани.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/phase1.py" line="685"/>
@@ -5031,7 +5081,7 @@ Lists that have already submitted the form must submit a new one.
 Do you want to continue?</source>
         <translation>Ово ће:
   1. Обрисати све увезене пријаве за проширени састав
-  2. Генерисати нове фајлове за листе са новим идентификатором
+  2. Генерисати нове фајлове за предлагаче са новим идентификатором
 
 Листе које су већ послале образац мораће да поднесу нови.
 
@@ -5040,7 +5090,7 @@ Do you want to continue?</source>
     <message>
         <location filename="../gui/tabs/phase1.py" line="719"/>
         <source>Candidacy registry is empty. Add lists in Elections → Candidates before running Phase 1.</source>
-        <translation>Регистар кандидатура је празан. Унесите листе у Избори → Кандидати пре покретања Фазе 1.</translation>
+        <translation>Регистар кандидатура је празан. Унесите предлагаче у Избори → Кандидати пре покретања Фазе 1.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/phase1.py" line="723"/>
@@ -5082,7 +5132,7 @@ Do you want to continue?</source>
     <message>
         <location filename="../gui/tabs/prosireni_workspace.py" line="589"/>
         <source>No electoral lists are registered yet. Phases 1 and 2 cannot run until at least one list is added under Elections → Candidates.</source>
-        <translation>Још увек није уписана ниједна изборна листа. Фазе 1 и 2 не могу да се покрену док се не дода бар једна листа у Избори → Кандидати.</translation>
+        <translation>Још увек није уписан ниједан предлагач (изборна листа или предлагач кандидата). Фазе 1 и 2 не могу да се покрену док се не дода бар један у Избори → Кандидати.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/prosireni_workspace.py" line="602"/>
@@ -6318,7 +6368,7 @@ Output: posmatraci/legitimacije/legitimacije.docx</source>
     <message>
         <location filename="../gui/tabs/corrections.py" line="823"/>
         <source>Type name, JMBG or list…</source>
-        <translation>Куцајте име, ЈМБГ или листу…</translation>
+        <translation>Куцајте име, ЈМБГ или предлагача…</translation>
     </message>
     <message>
         <location filename="../gui/tabs/corrections.py" line="824"/>
@@ -6338,7 +6388,7 @@ Output: posmatraci/legitimacije/legitimacije.docx</source>
     <message>
         <location filename="../gui/tabs/corrections.py" line="844"/>
         <source>List</source>
-        <translation>Листа</translation>
+        <translation>Предлагач</translation>
     </message>
     <message>
         <location filename="../gui/tabs/corrections.py" line="884"/>
@@ -6671,7 +6721,7 @@ Check whether the chief has replied.</source>
     <message>
         <location filename="../gui/tabs/corrections.py" line="1567"/>
         <source>Clear slot: BM {bm}, {func}, list {party}?</source>
-        <translation>Испразнити место: БМ {bm}, {func}, листа {party}?</translation>
+        <translation>Испразнити место: БМ {bm}, {func}, предлагач {party}?</translation>
     </message>
     <message>
         <location filename="../gui/tabs/corrections.py" line="1572"/>
@@ -6931,7 +6981,7 @@ and cannot be an observer.</source>
     <message>
         <location filename="../gui/tabs/corrections.py" line="1967"/>
         <source>Slot: BM {bm}, {func}, list {party}</source>
-        <translation>Место: БМ {bm}, {func}, листа {party}</translation>
+        <translation>Место: БМ {bm}, {func}, предлагач {party}</translation>
     </message>
     <message>
         <location filename="../gui/tabs/corrections.py" line="1968"/>
@@ -7179,7 +7229,7 @@ Correct the JMBG, or first remove that person from {composition}.</source>
         <source>1. Import filled-in .xlsx files from entities.
 2. Run Phase 2 — the program aggregates them into the master table
    ({master}).</source>
-        <translation>1. Увезите попуњене .xlsx фајлове листа.
+        <translation>1. Увезите попуњене .xlsx фајлове предлагача.
 2. Покрените Фазу 2 — програм обједињује у збирну табелу
    ({master}).</translation>
     </message>
@@ -7340,7 +7390,7 @@ Use &apos;Import files…&apos; to manually select .xlsx files.</source>
     <message>
         <location filename="../gui/tabs/prosireni_workspace.py" line="410"/>
         <source>Candidacy registry is empty — no lists to aggregate.</source>
-        <translation>Регистар кандидатура је празан — нема листа за обједињавање.</translation>
+        <translation>Регистар кандидатура је празан — нема предлагача за обједињавање.</translation>
     </message>
     <message>
         <location filename="../gui/tabs/prosireni_workspace.py" line="417"/>
@@ -7386,7 +7436,7 @@ Use &apos;Import files…&apos; to manually select .xlsx files.</source>
     <message>
         <location filename="../gui/tabs/corrections.py" line="1603"/>
         <source>List</source>
-        <translation>Листа</translation>
+        <translation>Предлагач</translation>
     </message>
     <message>
         <location filename="../gui/tabs/corrections.py" line="1604"/>

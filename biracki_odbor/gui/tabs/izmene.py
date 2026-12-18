@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from biracki_odbor import app_paths
+from biracki_odbor.config import proposer
 from biracki_odbor.config.commission import commission_terms, terms_for, vrsta_for
 from biracki_odbor.config.declension import (
     format_serbian_date, parse_serbian_date, to_genitive,
@@ -32,7 +33,8 @@ from biracki_odbor.core.izmene_docx import (
     CHAIRMAN_LAPSE_REASONS, IzmenaRecord, IzmenaSpec, _CHAIRMAN_FUNCTION_FULL,
     _CHAIRMAN_FUNCTIONS, format_amendment_broj, generate_izmena,
     group_records_by_variant, load_all_post_rik_changes,
-    load_izmena_obrazlozenje, record_variant, render_izmena_obrazlozenje,
+    load_izmena_obrazlozenje, printed_records, record_variant,
+    render_izmena_obrazlozenje,
 )
 from biracki_odbor.gui.tabs.prestanak_panel import PrestanakPanel
 from biracki_odbor.core.phase3_docx import format_broj
@@ -958,6 +960,19 @@ class IzmenaPanel(QWidget):
         left.addWidget(_div())
         left.addWidget(_section_label(QCoreApplication.translate("IzmeneFeature","Образложење paragraphs")))
 
+        # Saved before presidential wording existed: names list submitters
+        # where a presidential election has candidate proposers.
+        self.lbl_wording = QLabel(QCoreApplication.translate(
+            "IzmeneFeature",
+            "This reasoning still names only electoral-list submitters, but a"
+            " presidential election's members are proposed by candidate"
+            " proposers. Click 'Reset to default' or correct the text.",
+        ))
+        self.lbl_wording.setObjectName("WarnLabel")
+        self.lbl_wording.setWordWrap(True)
+        self.lbl_wording.setVisible(False)
+        left.addWidget(self.lbl_wording)
+
         self._cards_host = QWidget()
         self._cards_layout = QVBoxLayout(self._cards_host)
         self._cards_layout.setContentsMargins(0, 0, 0, 0)
@@ -1366,7 +1381,8 @@ class IzmenaPanel(QWidget):
                 format_amendment_broj(original_broj, amendment_idx, amendment_idx)
                 if original_broj else "Број: …"
             )
-            records = self._selected_records or []
+            records = printed_records(
+                self._selected_records or [], self.state.election, self._spec.slug)
         else:
             amendment_broj = "Број: …"
             records = []
@@ -1402,6 +1418,10 @@ class IzmenaPanel(QWidget):
         if hasattr(self, "_cards_layout"):
             from biracki_odbor.config import obrazlozenje as obr_mod
             paragraphs = [c.to_paragraph() for c in self._cards()]
+            self.lbl_wording.setVisible(
+                proposer.has_presidential(self.state.election.election.types)
+                and obr_mod.has_fixed_list_wording(paragraphs)
+            )
             rendered = render_izmena_obrazlozenje(
                 paragraphs,
                 use_authorization=use_auth,
@@ -1410,6 +1430,7 @@ class IzmenaPanel(QWidget):
                 auth_role=auth_role,
                 opstina=mun_name,
                 commission=terms,
+                election_types=self.state.election.election.types,
             )
             # render_izmena_obrazlozenje() silently drops any optional
             # paragraph and (when use_authorization is off) the

@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 
 from PySide6.QtCore import QCoreApplication, QEvent, QObject, QRect, QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QIntValidator, QPainter, QPen
+import shiboken6
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QFrame, QGroupBox, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QScrollArea, QSplitter, QVBoxLayout, QWidget,
@@ -432,7 +433,7 @@ class BlockLayoutEditor(QWidget):
         while self._cards_layout.count() > 1:
             item = self._cards_layout.takeAt(0)
             if item is not None and item.widget() is not None:
-                item.widget().deleteLater()
+                self._retire(item.widget())
         self._cards.clear()
         self._active_card = None
         for block in blocks:
@@ -449,7 +450,7 @@ class BlockLayoutEditor(QWidget):
 
     def _on_focus_changed(self, _old, new) -> None:
         w = new
-        while w is not None:
+        while w is not None and shiboken6.isValid(w):
             if isinstance(w, BlockCard) and w in self._cards:
                 self._set_active_card(w)
                 return
@@ -479,8 +480,27 @@ class BlockLayoutEditor(QWidget):
         if card in self._cards:
             self._cards.remove(card)
         self._cards_layout.removeWidget(card)
-        card.deleteLater()
+        self._retire(card)
         self._on_layout_changed()
+
+    def _retire(self, card: QWidget) -> None:
+        """Delete a card without Qt moving focus during its destruction.
+
+        The Remove button that was just clicked has keyboard focus. Deleted
+        as-is, the card's destructor hands focus on, possibly to its own
+        half-destroyed text field, and focusChanged delivers that widget to
+        Python: a use-after-free that crashed the installed app (Коверте,
+        a new free-text block, then Remove). Moving focus out and hiding
+        the card while it is still alive leaves nothing to move later."""
+        fw = QApplication.focusWidget()
+        if fw is not None and (fw is card or card.isAncestorOf(fw)):
+            self._cards_scroll_target().setFocus(Qt.FocusReason.OtherFocusReason)
+        card.hide()
+        card.deleteLater()
+
+    def _cards_scroll_target(self) -> QWidget:
+        nxt = self._active_card if self._active_card in self._cards else None
+        return nxt or self._blocks_scroll
 
     def _move_card(self, card: BlockCard, delta: int) -> None:
         idx = self._cards.index(card) if card in self._cards else -1

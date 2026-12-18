@@ -102,7 +102,9 @@ def _to_json(paragraphs: list[Paragraph]) -> dict[str, Any]:
             "Кодови: {odluka_rik} (Одлука РИК-а), {opstina} (назив општине), "
             "{pod_stalni} (рок подношења за стални), {pod_prosireni} (рок за проширени), "
             "{dana_predlog} (број дана до рока за предлог), "
-            "{dana_imenovanje} (број дана до рока за именовање). "
+            "{dana_imenovanje} (број дана до рока за именовање), "
+            "{predlagac} / {predlagaca} / {predlagaca_mn} (подносилац изборне листе или, "
+            "за председничке изборе, предлагач кандидата; _np додаје „кандидата за народне посланике“). "
             "Болд се контролише за сваки сегмент посебно. Поље optional описује "
             "да ли је параграф услован у правном смислу — програм га свеједно "
             "увек рендерује; ако желите да га искључите, обришите тај параграф."
@@ -323,6 +325,51 @@ _LOCAL_ELECTION_PARAGRAPH_IDS = frozenset({
     "zajednicki-izbori", "lokalni-sprovode-stalni", "predlaganje-lokalni-prosireni",
 })
 
+# Presidential elections (ЗИПР): чл. 8 applies the parliamentary law where
+# the presidential one is silent; чл. 31 only when both are held together.
+_PRESIDENTIAL_PARAGRAPH_IDS = frozenset({"predsednicki-shodna-primena"})
+_CONCURRENT_PARAGRAPH_IDS = frozenset({"predsednicki-istovremeni"})
+
+
+def _included(p, local_elections: bool, election_types) -> bool:
+    """render()'s rule: optional paragraphs show only when their legal
+    condition holds for this election."""
+    if not p.optional:
+        return True
+    from biracki_odbor.config import proposer
+    return (
+        (local_elections and p.id in _LOCAL_ELECTION_PARAGRAPH_IDS)
+        or (proposer.has_presidential(election_types) and p.id in _PRESIDENTIAL_PARAGRAPH_IDS)
+        or (proposer.is_concurrent(election_types) and p.id in _CONCURRENT_PARAGRAPH_IDS)
+    )
+
+
+# The commission's own sentences about who proposed members and who may
+# object. (Paragraphs quoting the parliamentary law keep its wording.)
+_PROPOSER_SENTENCE_IDS = frozenset({
+    "zakljucak", "uputstvo-pravno-sredstvo", "osnov-predloga", "pravna-pouka",
+})
+
+
+def has_fixed_list_wording(paragraphs) -> bool:
+    """True when a saved reasoning (seeded before presidential wording
+    existed) still hard-codes «изборне листе» where the proposer
+    placeholders belong — wrong for a presidential election."""
+    for p in paragraphs:
+        if getattr(p, "id", "") not in _PROPOSER_SENTENCE_IDS:
+            continue
+        text = "".join(s.text for s in p.segments)
+        if "{predlagac" in text or "{predlagaca" in text:
+            continue
+        if "изборне листе" in text or "изборних листа" in text:
+            return True
+    return False
+
+
+def _proposer_placeholders(election_types) -> dict[str, str]:
+    from biracki_odbor.config import proposer
+    return proposer.placeholders(election_types or ())
+
 
 def commission_placeholders(commission, municipality: str = "") -> dict[str, str]:
     """{komisija_dat}/{komisija_gen} for the editable texts. Without
@@ -350,6 +397,7 @@ def render(
     local_elections: bool = False,
     path: Path | None = None,
     commission=None,
+    election_types: tuple[str, ...] | list[str] = (),
 ) -> list[list[tuple[str, bool]]]:
     """Return the obrazloženje in the (text, bold)-tuple shape Phase 3 expects.
 
@@ -376,6 +424,12 @@ def render(
                           "Градској изборној комисији у граду X" / … (commission)
       {komisija_gen}    — "Општинске изборне комисије" / "Градске …" / …
       {komisija}        — "Општинска изборна комисија" / "Градска …" / …
+      {predlagac} / {predlagaca} / {predlagaca_mn} — who proposes members:
+                          "подносилац проглашене изборне листе", or
+                          "предлагач проглашеног кандидата" for presidential
+                          elections, or both (config/proposer.py); the
+                          *_np variants add "кандидата за народне посланике"
+                          to the list part
 
     Legacy aliases (kept for backward-compat with existing user JSON files):
       {rik_decision}, {municipality}, {cutoff_stalni}, {cutoff_prosireni},
@@ -395,6 +449,7 @@ def render(
         "dana_imenovanje": days_before_appointment,
         "municipality_website": municipality_website or "",
         **commission_placeholders(commission, municipality or ""),
+        **_proposer_placeholders(election_types),
         # Legacy aliases — keep old user JSON files working
         "rik_decision": rik_decision or "",
         "municipality": municipality or "",
@@ -405,7 +460,7 @@ def render(
     }
     out: list[list[tuple[str, bool]]] = []
     for p in paragraphs:
-        if p.optional and not (local_elections and p.id in _LOCAL_ELECTION_PARAGRAPH_IDS):
+        if not _included(p, local_elections, election_types):
             continue   # optional=True means hidden/excluded by default
         rendered: list[tuple[str, bool]] = []
         for seg in p.segments:
@@ -420,7 +475,10 @@ def render(
     return out
 
 
-def active_paragraph_ids(path: Path | None = None, *, local_elections: bool = False) -> list[str]:
+def active_paragraph_ids(
+    path: Path | None = None, *, local_elections: bool = False,
+    election_types: tuple[str, ...] | list[str] = (),
+) -> list[str]:
     """IDs of paragraphs `render()` actually includes, in the same order
     as `render()`'s own output list.
 
@@ -439,5 +497,5 @@ def active_paragraph_ids(path: Path | None = None, *, local_elections: bool = Fa
     paragraphs = load(path=path)
     return [
         p.id for p in paragraphs
-        if not (p.optional and not (local_elections and p.id in _LOCAL_ELECTION_PARAGRAPH_IDS))
+        if _included(p, local_elections, election_types)
     ]

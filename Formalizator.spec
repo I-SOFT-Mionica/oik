@@ -18,7 +18,8 @@ a = Analysis(
     pathex=[str(ROOT)],
     binaries=[],
     datas=[
-        # Starter forms + the bundled CelikApi.dll live here.
+        # The bundled CelikApi.dll (and starter forms under starter/, when
+        # a cycle ships any — none today; see core.starter_catalog).
         (str(ROOT / 'formalizator' / 'resources'), 'formalizator/resources'),
         # Shared icon and whatever else the reused GUI code reads.
         (str(ROOT / 'biracki_odbor' / 'resources'), 'biracki_odbor/resources'),

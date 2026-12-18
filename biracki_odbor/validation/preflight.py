@@ -203,9 +203,25 @@ def preflight_phase3(
             detail=err,
         ))
 
+    # A reasoning saved before presidential wording existed still names
+    # only list submitters; the user owns that file, so warn, never rewrite.
+    from biracki_odbor.config import proposer
+    if spec is not None and proposer.has_presidential(election.election.types):
+        from biracki_odbor import app_paths
+        from biracki_odbor.config import obrazlozenje as obr_mod
+        path = app_paths.obrazlozenje_path_for(spec)
+        if path.exists() and obr_mod.has_fixed_list_wording(obr_mod.load(path=path)):
+            report.add(Issue(
+                code=Codes.REASONING_LIST_WORDING,
+                message_sr=message(Codes.REASONING_LIST_WORDING, detail=path.name),
+                severity="warning",
+                detail=path.name,
+            ))
+
     # Party-name match check (warnings, not errors — _default exists)
     for party in parties_in_data:
-        _, matched = election.party_full_name(party, oik.nacelnik_full_name)
+        _, matched = election.party_full_name(
+            party, oik.nacelnik_full_name, slug=spec.slug if spec else "stalni")
         if not matched:
             report.add(Issue(
                 code=Codes.PARTY_UNMATCHED,

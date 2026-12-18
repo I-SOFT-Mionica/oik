@@ -35,23 +35,33 @@ def load_catalog(catalog_dir: Path | str) -> list[ExportTemplateDef]:
     if not path.exists():
         return []
     raw = json.loads(path.read_text(encoding="utf-8"))
-    templates = []
-    for d in raw:
-        columns = []
-        for c in d.get("columns", []):
-            c = dict(c)
-            c["field_keys"] = [
-                _LEGACY_FIELD_KEYS.get(k, k) for k in c.get("field_keys", [])
-            ]
-            columns.append(ExportColumnDef(**c))
-        templates.append(ExportTemplateDef(
-            name=d["name"], columns=columns,
-            source_file=d.get("source_file", ""),
-            header_row=d.get("header_row", 1),
-            sort_column_1=d.get("sort_column_1", ""),
-            sort_column_2=d.get("sort_column_2", ""),
-        ))
-    return templates
+    return [template_from_dict(d) for d in raw]
+
+
+def template_from_dict(d: dict) -> ExportTemplateDef:
+    """One index entry -> export template. Shared with core.bundle."""
+    columns = []
+    for c in d.get("columns", []):
+        c = dict(c)
+        c["field_keys"] = [
+            _LEGACY_FIELD_KEYS.get(k, k) for k in c.get("field_keys", [])
+        ]
+        columns.append(ExportColumnDef(**c))
+    return ExportTemplateDef(
+        name=d["name"], columns=columns,
+        source_file=d.get("source_file", ""),
+        header_row=d.get("header_row", 1),
+        sort_column_1=d.get("sort_column_1", ""),
+        sort_column_2=d.get("sort_column_2", ""),
+    )
+
+
+def template_to_dict(t: ExportTemplateDef) -> dict:
+    return {
+        "name": t.name, "columns": [asdict(c) for c in t.columns],
+        "source_file": t.source_file, "header_row": t.header_row,
+        "sort_column_1": t.sort_column_1, "sort_column_2": t.sort_column_2,
+    }
 
 
 def save_template(catalog_dir: Path | str, template: ExportTemplateDef) -> None:
@@ -76,14 +86,7 @@ def find_by_name(catalog_dir: Path | str, name: str) -> ExportTemplateDef | None
 
 
 def _write_catalog(catalog_dir: Path, templates: list[ExportTemplateDef]) -> None:
-    data = [
-        {
-            "name": t.name, "columns": [asdict(c) for c in t.columns],
-            "source_file": t.source_file, "header_row": t.header_row,
-            "sort_column_1": t.sort_column_1, "sort_column_2": t.sort_column_2,
-        }
-        for t in templates
-    ]
+    data = [template_to_dict(t) for t in templates]
     _index_path(catalog_dir).write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8",
     )

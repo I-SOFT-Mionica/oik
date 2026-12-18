@@ -33,18 +33,30 @@ def load_catalog(catalog_dir: Path | str) -> list[CalibratedTemplate]:
     if not path.exists():
         return []
     raw = json.loads(path.read_text(encoding="utf-8"))
-    templates = []
-    for d in raw:
-        positions = [FieldPosition(**p) for p in d.get("positions", [])]
-        custom_fields = [CustomFieldDef(**c) for c in d.get("custom_fields", [])]
-        templates.append(CalibratedTemplate(
-            name=d["name"], background_pdf_path=d["background_pdf_path"],
-            positions=positions, custom_fields=custom_fields,
-            form_id=d.get("form_id", ""),
-            year=d.get("year", ""), municipality=d.get("municipality", ""),
-            calibrated_at=d.get("calibrated_at", ""),
-        ))
-    return templates
+    return [template_from_dict(d) for d in raw]
+
+
+def template_from_dict(d: dict) -> CalibratedTemplate:
+    """One index entry -> template. Shared with core.bundle, so a form
+    file carries exactly what the local index stores."""
+    return CalibratedTemplate(
+        name=d["name"], background_pdf_path=d["background_pdf_path"],
+        positions=[FieldPosition(**p) for p in d.get("positions", [])],
+        custom_fields=[CustomFieldDef(**c) for c in d.get("custom_fields", [])],
+        form_id=d.get("form_id", ""),
+        year=d.get("year", ""), municipality=d.get("municipality", ""),
+        calibrated_at=d.get("calibrated_at", ""),
+    )
+
+
+def template_to_dict(t: CalibratedTemplate) -> dict:
+    return {
+        "name": t.name, "background_pdf_path": t.background_pdf_path,
+        "positions": [asdict(p) for p in t.positions],
+        "custom_fields": [asdict(c) for c in t.custom_fields],
+        "form_id": t.form_id, "year": t.year, "municipality": t.municipality,
+        "calibrated_at": t.calibrated_at,
+    }
 
 
 def save_template(catalog_dir: Path | str, template: CalibratedTemplate) -> None:
@@ -69,16 +81,7 @@ def find_by_name(catalog_dir: Path | str, name: str) -> CalibratedTemplate | Non
 
 
 def _write_catalog(catalog_dir: Path, templates: list[CalibratedTemplate]) -> None:
-    data = [
-        {
-            "name": t.name, "background_pdf_path": t.background_pdf_path,
-            "positions": [asdict(p) for p in t.positions],
-            "custom_fields": [asdict(c) for c in t.custom_fields],
-            "form_id": t.form_id, "year": t.year, "municipality": t.municipality,
-            "calibrated_at": t.calibrated_at,
-        }
-        for t in templates
-    ]
+    data = [template_to_dict(t) for t in templates]
     _index_path(catalog_dir).write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8",
     )

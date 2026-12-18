@@ -19,7 +19,7 @@ election cycle and are edited from the Измене tab.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime as _dt
 from functools import lru_cache
 from pathlib import Path
@@ -30,6 +30,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
+from biracki_odbor.config import candidacies, proposer
 from biracki_odbor.config.commission import commission_terms
 from biracki_odbor.config.obrazlozenje import commission_placeholders
 from biracki_odbor.config.election import ElectionConfig
@@ -272,12 +273,16 @@ def _party_proposal_text(
     `ElectionConfig.party_full_name` instead of the original party's name.
     """
     full, _ = election.party_full_name(
-        "" if appointed_by_nacelnik else party, nacelnik_full_name,
+        "" if appointed_by_nacelnik else party, nacelnik_full_name, slug=slug,
     )
     if not full:
         return "на предлог"
     if slug == "prosireni":
-        return f"на предлог подносиоца Изборне листе {full.upper()}"
+        # Presidential proposers have a candidate, not a list (ЗИПР чл. 12).
+        entity = None if appointed_by_nacelnik else election.candidacies.entity_by_id(party.strip())
+        levels = (candidacies.link_group_levels(entity, election.candidacies.entities)
+                  if entity else set())
+        return f"на предлог {proposer.entity_genitive(levels)} {full.upper()}"
     for prefix in ("Посланичке групе ", "Посланичка група "):
         if full.startswith(prefix):
             rest = full[len(prefix):].strip()
@@ -285,6 +290,21 @@ def _party_proposal_text(
             return f"на предлог Посланичке групе {rest}{date_suffix}"
     date_suffix = f" од {issue_date}" if issue_date else ""
     return f"на предлог {full}{date_suffix}"
+
+
+def printed_records(
+    records: list[IzmenaRecord], election: ElectionConfig, slug: str,
+) -> list[IzmenaRecord]:
+    """Records as the document prints them: in the extended composition
+    the internal slot number becomes the list's ballot number, the one
+    the original решење shows. Shared with the on-screen preview."""
+    if slug != "prosireni":
+        return records
+    from biracki_odbor.core.prosireni_allocation import with_ballot_number
+    return [
+        replace(r, function=with_ballot_number(r.function, r.party, election.candidacies))
+        for r in records
+    ]
 
 
 def _correction_segments(i: int, rec: IzmenaRecord) -> list[tuple[str, bool]]:
@@ -457,6 +477,7 @@ def render_izmena_obrazlozenje(
     auth_role: str = "",
     opstina: str = "",
     commission=None,
+    election_types=(),
 ) -> list[list[tuple[str, bool]]]:
     """Render izmena obrazlozenje paragraphs with amendment-specific context.
 
@@ -470,6 +491,7 @@ def render_izmena_obrazlozenje(
         "auth_role": auth_role,
         "opstina": opstina,
         **commission_placeholders(commission, opstina),
+        **proposer.placeholders(election_types or ()),
     }
     out: list[list[tuple[str, bool]]] = []
     for p in paragraphs:
@@ -528,6 +550,7 @@ def build_izmena_document(
     doc_info = election.document
 
     is_prosireni = spec.slug == "prosireni"
+    spec = replace(spec, records=printed_records(spec.records, election, spec.slug))
 
     law_article = "члана 39 став 1." if is_prosireni else "члана 35."
 
@@ -733,6 +756,7 @@ def build_izmena_document(
             auth_ref=auth_ref, auth_name=auth_name, auth_role=auth_role,
             opstina=mun_name,
             commission=terms,
+            election_types=election.election.types,
         )
         for para_segments in rendered:
             _add_mixed_para(doc, para_segments, align=JUSTIFY)
@@ -753,6 +777,7 @@ def build_izmena_document(
             auth_ref=auth_ref, auth_name=auth_name, auth_role=auth_role,
             opstina=mun_name,
             commission=terms,
+            election_types=election.election.types,
         )
         for para_segments in rendered:
             _add_mixed_para(doc, para_segments, align=JUSTIFY)
@@ -830,6 +855,7 @@ def generate_izmena(
             auth_role=doc_info.authorized_role,
             opstina=oik.municipality.name,
             commission=commission_terms(oik.municipality),
+            election_types=election.election.types,
         )
 
     slug_tag = "STALNI" if spec.slug == "stalni" else "PROSIRENI"

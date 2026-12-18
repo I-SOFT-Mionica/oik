@@ -11,14 +11,15 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QComboBox, QFileDialog, QFormLayout, QFrame, QGroupBox, QHBoxLayout, QLabel, QLineEdit,
+    QComboBox, QDialog, QFileDialog, QFormLayout, QFrame, QGroupBox, QHBoxLayout, QLabel, QLineEdit,
     QMessageBox, QPushButton, QScrollArea, QSpinBox, QVBoxLayout, QWidget,
 )
 
 from biracki_odbor.gui.widgets.spinbox import inset_spinbox_text
-from formalizator.core import export_template_catalog, template_catalog
+from formalizator.core import bundle, export_template_catalog, template_catalog
 from formalizator.core.models import CalibratedTemplate, SessionInfo
 from formalizator.core.print_pdf import SAVE_AS_PDF
+from formalizator.gui.dialogs.export_forms_dialog import ExportFormsDialog
 from formalizator.gui.export_template_wizard import ExportTemplateDialog
 from formalizator.gui.fillout_screen import _page_order_key
 from formalizator.gui.template_wizard import NewTemplateDialog
@@ -73,6 +74,19 @@ class SetupScreen(QWidget):
         self.btn_edit_template.clicked.connect(self._edit_selected_template)
         self.btn_edit_template.setEnabled(False)
         tpl_layout.addWidget(self.btn_edit_template)
+        # A calibrated form travels as one .obrazac file (core.bundle):
+        # to another machine, or to I-SOFT for the shared catalogue.
+        self.btn_export_template = QPushButton("Извези…")
+        self.btn_export_template.setToolTip(
+            "Сачувај један или више шаблона у један фајл (.obrazac) за други рачунар."
+        )
+        self.btn_export_template.clicked.connect(self._export_selected_template)
+        self.btn_export_template.setEnabled(False)
+        tpl_layout.addWidget(self.btn_export_template)
+        self.btn_import_template = QPushButton("Увези…")
+        self.btn_import_template.setToolTip("Додај шаблоне из .obrazac фајла.")
+        self.btn_import_template.clicked.connect(self._import_template)
+        tpl_layout.addWidget(self.btn_import_template)
         root.addWidget(tpl_box)
 
         self.lbl_pick_template_hint = QLabel(
@@ -181,6 +195,7 @@ class SetupScreen(QWidget):
         self.copies_box.setVisible(has_template)
         self.btn_continue.setVisible(has_template)
         self.btn_edit_template.setEnabled(has_template)
+        self.btn_export_template.setEnabled(bool(self._templates))
         self.export_box.setVisible(has_template)
         self.lbl_pick_template_hint.setVisible(not has_template)
         self._rebuild_custom_universal_fields(template)
@@ -280,6 +295,72 @@ class SetupScreen(QWidget):
                 template_catalog.save_template(self._catalog_dir, updated)
                 self.reload_catalog()
                 self.cb_template.setCurrentText(updated.name)
+
+    def _export_selected_template(self) -> None:
+        export_name = self.cb_export_template.currentData()
+        dlg = ExportFormsDialog(
+            self._templates, export_template_catalog.load_catalog(self._home_dir),
+            checked_template=self.cb_template.currentText(),
+            checked_export=export_name if export_name != _NEW_EXPORT_TEMPLATE_SENTINEL else "",
+            parent=self,
+        )
+        if dlg.exec() != QDialog.DialogCode.Accepted:
+            return
+        templates, exports = dlg.chosen()
+
+        first = templates[0].name if templates else exports[0].name
+        stem = first if len(templates) + len(exports) == 1 or len(templates) == 1 else "Шаблони"
+        default = self._home_dir / (bundle.safe_filename(stem) + bundle.SUFFIX)
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Извези шаблоне", str(default), f"Образац (*{bundle.SUFFIX})")
+        if not path:
+            return
+        if not path.lower().endswith(bundle.SUFFIX):
+            path += bundle.SUFFIX
+        try:
+            bundle.pack(path, templates, exports)
+        except (bundle.BundleError, OSError) as exc:
+            QMessageBox.warning(self, "Извоз није успео", str(exc))
+            return
+        QMessageBox.information(self, "Шаблони су извезени", f"Сачувано у:\n{path}")
+
+    def _import_template(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Увези шаблоне", str(self._home_dir), f"Образац (*{bundle.SUFFIX})")
+        if path:
+            self.import_bundle(path)
+
+    def import_bundle(self, path: Path | str, *, ask: bool = False) -> None:
+        """Install every form in a .obrazac as local forms. `ask` is for
+        a file that arrived from outside (a double-click on an e-mailed
+        attachment): list what is in it and confirm before anything is
+        written."""
+        try:
+            if ask:
+                items = bundle.describe(bundle.read(path))
+                if QMessageBox.question(
+                    self, "Увоз шаблона",
+                    f"Увести из фајла {Path(path).name}?\n\n"
+                    + "\n".join(f"• {i}" for i in items),
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                ) != QMessageBox.StandardButton.Yes:
+                    return
+            result = bundle.install(path, self._catalog_dir, self._home_dir)
+        except (bundle.BundleError, OSError) as exc:
+            QMessageBox.warning(self, "Увоз није успео", str(exc))
+            return
+        self.reload_catalog()
+        if result.template_names:
+            self.cb_template.setCurrentText(result.template_names[0])
+            if result.export_names:
+                self._reload_export_templates(select_name=result.export_names[0])
+        added = ([f"шаблон „{n}”" for n in result.template_names]
+                 + [f"извозни шаблон „{n}”" for n in result.export_names])
+        text = "Додато:\n" + "\n".join(f"• {a}" for a in added)
+        if result.renamed:
+            text += ("\n\nШаблон истог имена већ је постојао, па је увезени добио"
+                     " ново име (види списак). Ваш постојећи шаблон није мењан.")
+        QMessageBox.information(self, "Шаблони су увезени", text)
 
     def selected_template(self) -> CalibratedTemplate | None:
         name = self.cb_template.currentText()

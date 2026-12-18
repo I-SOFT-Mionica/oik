@@ -125,3 +125,41 @@ def test_page_remembers_type_and_layout(page) -> None:
     saved = page.state.app_settings.koverte
     assert saved.envelope_type == envelopes.ENV_B6_BB_SL
     assert saved.layout[-1].block_type == envelopes.ENV_BM_ADDRESS
+
+
+def test_removing_a_focused_free_text_block_never_reports_a_dying_widget(page) -> None:
+    """Installed app crashed on: add «Слободан текст», type, Remove. The
+    card was deleted while its text field had focus, so Qt moved focus
+    during destruction and focusChanged handed Python a half-destroyed
+    widget. Focus must leave the card while it is alive; deleting it then
+    must not move focus at all."""
+    from PySide6.QtCore import QEvent
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication, QPushButton
+
+    from biracki_odbor.core.observers import BLOCK_STATIC_TEXT
+
+    app = QApplication.instance()
+    page.resize(1200, 800)
+    page.show()
+    app.processEvents()
+    page._block_type_combo.setCurrentIndex(page._block_type_combo.findData(BLOCK_STATIC_TEXT))
+    page._add_block()
+    card = page._active_card
+    card._text_edit.setFocus()
+    QTest.keyClicks(card._text_edit, "napomena")  # Cyrillic keyClicks kills the process on Windows
+    app.processEvents()
+    n_before = len(page._cards)
+    remove = next(b for b in card.findChildren(QPushButton) if b.toolTip() == "Remove block")
+
+    remove.click()
+    fw = QApplication.focusWidget()
+    assert fw is None or not card.isAncestorOf(fw), "focus left the card before deletion"
+    assert not card.isVisible()
+
+    moves = []
+    app.focusChanged.connect(lambda _o, _n: moves.append(1))
+    app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    assert moves == [], "deleting the card moved focus (a dying widget reached Python)"
+    assert len(page._cards) == n_before - 1
+    assert len(page.state.app_settings.koverte.layout) == n_before - 1, "removal was saved"

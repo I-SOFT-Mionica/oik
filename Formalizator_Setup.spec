@@ -6,7 +6,7 @@
 #   pyinstaller Formalizator_Setup.spec
 # (no --clean after the first — it wipes dist/, taking the exes with it)
 # The resulting Formalizator_Setup.exe is self-contained: it carries the
-# application, the shared icon and the pre-calibrated starter forms, so
+# application, the shared icon and any bundled starter forms, so
 # the end user picks a folder, clicks Next, and gets a desktop shortcut.
 
 # -*- mode: python ; coding: utf-8 -*-

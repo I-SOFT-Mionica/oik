@@ -833,21 +833,10 @@ class Phase3Tab(QWidget):
                 bm_persons = [p for p in persons if p.bm_number == bm_num]
                 member_by_func = {p.function: p for p in bm_persons}
                 if self._spec.slug == "prosireni":
-                    from biracki_odbor.core.prosireni_allocation import (
-                        MEMBER_LABEL, SUBSTITUTE_LABEL, parse_slot_function, slot_function,
-                    )
-                    slot_indices: set[int] = set()
-                    for p in bm_persons:
-                        parsed = parse_slot_function(p.function)
-                        if parsed is not None:
-                            slot_indices.add(parsed[0])
-                    func_groups = [
-                        (f"{slot_idx})", [
-                            (slot_function(MEMBER_LABEL, slot_idx), MEMBER_LABEL),
-                            (slot_function(SUBSTITUTE_LABEL, slot_idx), SUBSTITUTE_LABEL),
-                        ])
-                        for slot_idx in sorted(slot_indices)
-                    ]
+                    from biracki_odbor.core.prosireni_allocation import decision_groups
+                    # Only filled seats, exactly as generate_documents() does.
+                    func_groups = decision_groups(
+                        [p for p in bm_persons if p.is_filled], ec.candidacies)
                 else:
                     func_groups = [
                         ("1)", [("Председник", "Председник"), ("Заменик председника", "Заменик председника")]),
@@ -865,6 +854,7 @@ class Phase3Tab(QWidget):
                             _proposal_text(
                                 person.party, ec, oik.nacelnik_proposal_name,
                                 appointed_by_nacelnik=person.appointed_by_nacelnik,
+                                slug=self._spec.slug,
                             ) if person else ("", "")
                         )
                         proposal_html = (
@@ -959,6 +949,7 @@ class Phase3Tab(QWidget):
                 local_elections=_local_elections,
                 path=self._obraz_path,
                 commission=terms,
+                election_types=ec.election.types,
             )
             if paragraphs:
                 # render() silently drops optional paragraphs whose
@@ -971,6 +962,7 @@ class Phase3Tab(QWidget):
                 # same inclusion rule render() just applied.
                 active_ids = obr_mod.active_paragraph_ids(
                     path=self._obraz_path, local_elections=_local_elections,
+                    election_types=ec.election.types,
                 )
                 for pid, segs in zip(active_ids, paragraphs):
                     para_html = "".join(

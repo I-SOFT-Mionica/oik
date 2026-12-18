@@ -31,6 +31,29 @@ from pathlib import Path
 import pytest
 
 
+def pytest_configure(config):
+    """Point every "home" the apps resolve at a throwaway folder for
+    the whole session, before any test module is imported.
+
+    Per-test sandboxes (monkeypatch.setenv("BIRACKI_ODBOR_HOME", ...),
+    the Path.home patch below) are undone when the test ends — but Qt
+    deletes widgets later, and a layout editor that saves on change
+    (e.g. KovertePage removing a card) can fire after that, with
+    app_paths.home() back on the developer's real ~/OIK. That is how a
+    test run overwrote the real app_settings.json (licensing URL gone,
+    a pytest temp folder as the export dir) and the installed app's
+    update check silently fell back to GitHub. With the session values
+    set here, a late write can only ever land in the sandbox.
+    """
+    import tempfile
+    root = Path(tempfile.mkdtemp(prefix="oik-test-home-"))
+    os.environ["BIRACKI_ODBOR_HOME"] = str(root / "OIK")
+    # Path.home() / expanduser("~") read these — covers ~/Formalizator
+    # and the Documents fallback outside a test's own Path.home patch.
+    os.environ["USERPROFILE"] = str(root)
+    os.environ["HOME"] = str(root)
+
+
 @pytest.fixture(autouse=True)
 def _sandbox_home_documents(tmp_path, monkeypatch):
     """Prevent `AppState.files_dir()`'s fallback (`Path.home() / "Documents"`)

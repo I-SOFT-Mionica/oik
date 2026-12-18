@@ -532,7 +532,9 @@ class ElectionConfig:
             )
         return errs
 
-    def party_full_name(self, abbrev: str, nacelnik_full_name: str = "") -> tuple[str, bool]:
+    def party_full_name(
+        self, abbrev: str, nacelnik_full_name: str = "", *, slug: str = "stalni",
+    ) -> tuple[str, bool]:
         """Returns (full_name, matched_explicitly). False means nacelnik fallback.
 
         `nacelnik_full_name` comes from OikConstants (see its docstring
@@ -546,11 +548,17 @@ class ElectionConfig:
         `build_prosireni_allocation`'s docstring) — resolved via the
         candidacies registry instead, since prosireni has no Странке-style
         abbreviation table of its own.
+
+        `slug` is the workflow the name is printed for. The two ID systems
+        can collide: "СПП" may be a стални party AND the ID of a
+        presidential candidate's proposer. With slug="prosireni" the
+        candidacies registry wins, so a решење never prints the
+        parliamentary list's name for an unrelated candidate.
         """
         key = abbrev.strip()
-        if key in self.party_full_names:
-            return self.party_full_names[key], True
         entity = self.candidacies.entity_by_id(key)
+        if key in self.party_full_names and not (slug == "prosireni" and entity):
+            return self.party_full_names[key], True
         if entity is not None:
             from biracki_odbor.config.candidacies import canonical_entity_name
             return canonical_entity_name(entity, self.candidacies.entities), True

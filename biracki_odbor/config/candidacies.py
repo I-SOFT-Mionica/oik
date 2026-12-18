@@ -336,6 +336,12 @@ def canonical_entity_name(
     return group[0].name if group else entity.name
 
 
+def link_group_levels(entity: Entity, all_entities: list[Entity]) -> set[str]:
+    """Every election level `entity`'s link group takes part in — tells
+    a presidential-only proposer from one that also has a list."""
+    return {e.level for e in _link_group(entity, all_entities)} or {entity.level}
+
+
 def canonical_entity(
     entity: Entity, all_entities: list[Entity],
 ) -> Entity:

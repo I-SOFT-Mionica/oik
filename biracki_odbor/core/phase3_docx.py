@@ -252,7 +252,7 @@ class Phase3Result:
 
 def _proposal_text(
     party: str, election: ElectionConfig, nacelnik_full_name: str,
-    *, appointed_by_nacelnik: bool = False,
+    *, appointed_by_nacelnik: bool = False, slug: str = "stalni",
 ) -> tuple[str, str]:
     """Return (label_line, party_name_line) for the proposal cell.
 
@@ -271,7 +271,7 @@ def _proposal_text(
     the nacelnik fallback in `ElectionConfig.party_full_name` instead.
     """
     full, _matched = election.party_full_name(
-        "" if appointed_by_nacelnik else party, nacelnik_full_name,
+        "" if appointed_by_nacelnik else party, nacelnik_full_name, slug=slug,
     )
     if not full:
         return "", ""
@@ -556,31 +556,11 @@ def _build_document(
     # prosireni previously meant `member_by_func.get(...)` never matched
     # anything and every prosireni решење rendered a blank table.
     if spec.slug == "prosireni":
-        from biracki_odbor.core.prosireni_allocation import (
-            MEMBER_LABEL, SUBSTITUTE_LABEL, parse_slot_function, slot_function,
-        )
-        slot_indices: set[int] = set()
-        for p in members:
-            parsed = parse_slot_function(p.function)
-            if parsed is not None:
-                slot_indices.add(parsed[0])
-        # The printed number IS slot_idx — a list's permanent ballot-order
-        # position (see prosireni_allocation.canonical_slots) — never a
-        # fresh 1..N recount of however many slots happen to be filled.
-        # Field clarification: if list 5 never submits a member, "5.
-        # члан" simply doesn't appear in the decision at all; list 6's
-        # member stays "6. члан", not renumbered down to "5." to fill
-        # the gap. An earlier version used enumerate()'s position here,
-        # which silently compacted the numbering whenever any slot in
-        # between had no submission — misattributing a later list's seat
-        # to an earlier list's ballot number in the actual legal document.
-        func_groups = [
-            (f"{slot_idx})", [
-                (slot_function(MEMBER_LABEL, slot_idx), MEMBER_LABEL),
-                (slot_function(SUBSTITUTE_LABEL, slot_idx), SUBSTITUTE_LABEL),
-            ])
-            for slot_idx in sorted(slot_indices)
-        ]
+        # Numbered and ordered by the list's ballot position, not by the
+        # internal slot: if list 5 never submits a member, "5)" simply
+        # doesn't appear; list 6 stays "6)".
+        from biracki_odbor.core.prosireni_allocation import decision_groups
+        func_groups = decision_groups(members, election.candidacies)
     else:
         func_groups = [
             ("1)", [("Председник", "Председник"), ("Заменик председника", "Заменик председника")]),
@@ -623,6 +603,7 @@ def _build_document(
                 _proposal_text(
                     party, election, oik.nacelnik_proposal_name,
                     appointed_by_nacelnik=person.appointed_by_nacelnik,
+                    slug=spec.slug,
                 ) if person else ("", "")
             )
 
@@ -762,6 +743,7 @@ def _build_document(
         local_elections="local" in (election.election.types or []),
         path=app_paths.obrazlozenje_path_for(spec),
         commission=terms,
+        election_types=election.election.types,
     )
     # УПУТСТВО О ПРАВНОМ СРЕДСТВУ is the last paragraph in the
     # obrazlozenje.json/obrazlozenje_prosireni.json template (id
@@ -946,7 +928,8 @@ def generate_documents(
     unmatched: set[str] = set()
     for p in persons:
         if p.is_filled and p.party:
-            _full, matched = election.party_full_name(p.party, oik.nacelnik_full_name)
+            _full, matched = election.party_full_name(
+                p.party, oik.nacelnik_full_name, slug=spec.slug)
             if not matched:
                 unmatched.add(p.party)
     for party in sorted(unmatched):

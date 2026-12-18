@@ -86,6 +86,15 @@ def main() -> None:
     # this by sizing against the screen's actual available geometry
     # (taskbar excluded), same as biracki_odbor's own entry point.
     window.showMaximized()
+    # Opened by double-clicking a .obrazac form file (or dropping one on
+    # the exe): offer to import it once the window is up.
+    from formalizator.installer.file_association import import_path_from_argv
+
+    bundle_path = import_path_from_argv(sys.argv)
+    if bundle_path is not None:
+        from PySide6.QtCore import QTimer
+
+        QTimer.singleShot(0, lambda: window.setup_screen.import_bundle(bundle_path, ask=True))
     sys.exit(app.exec())
 
 

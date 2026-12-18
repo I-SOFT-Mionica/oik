@@ -31,7 +31,7 @@ from biracki_odbor.config.candidacies import (
     canonical_entity,
     canonical_entity_name,
 )
-from biracki_odbor.core.models import Allocation
+from biracki_odbor.core.models import Allocation, Person
 
 
 # ── Role labels (must match PROSIRENI_SPEC.roles[*].label_sr) ─────────
@@ -186,6 +186,100 @@ def canonical_slots(registry: CandidaciesRegistry) -> list[CanonicalSlot]:
         )
         for ent in ordered
     ]
+
+
+# ── Printed (ballot) numbers ──────────────────────────────────────────
+
+
+def ballot_numbers(registry: CandidaciesRegistry) -> dict[str, int]:
+    """{entity_id: number printed in decisions}, for every entity.
+
+    NOT slot_index. The slot is an internal key, frozen when the first
+    form is generated — often before the operator has entered the ballot
+    order — so it can't be what a decision prints. The printed number is
+    the list's own „Редни бр." (submission_order), read live.
+
+    With several election levels, or with missing/repeated order numbers,
+    that number isn't unique; the 1-based rank in (level, order, id)
+    order is used instead, lists without an order last.
+    Linked entities share their canonical entity's number. Never mutates
+    the registry.
+    """
+    entities = registry.entities
+    roots = {e.entity_id: canonical_entity(e, entities) for e in entities}
+    unique = list({r.entity_id: r for r in roots.values()}.values())
+    orders = [r.submission_order for r in unique]
+    if (len({r.level for r in unique}) <= 1
+            and all(o > 0 for o in orders) and len(set(orders)) == len(orders)):
+        number = {r.entity_id: r.submission_order for r in unique}
+    else:
+        unique.sort(key=lambda r: (
+            LEVEL_PRIORITY.get(r.level, 99),
+            r.submission_order <= 0, r.submission_order, r.entity_id,
+        ))
+        number = {r.entity_id: i for i, r in enumerate(unique, start=1)}
+    return {eid: number[root.entity_id] for eid, root in roots.items()}
+
+
+def decision_groups(
+    members: list[Person], registry: CandidaciesRegistry,
+) -> list[tuple[str, list[tuple[str, str]]]]:
+    """Member-table groups of one решење: [("3)", [(function key, label), …])],
+    sorted and numbered by ballot order. Shared by the document and its
+    on-screen preview.
+
+    A list with no members simply doesn't appear; the others keep their
+    own ballot number (never renumbered to close the gap). If any party
+    isn't in the registry, the whole table falls back to slot numbers —
+    mixing the two could print the same number twice.
+    """
+    party_by_slot: dict[int, str] = {}
+    for p in members:
+        parsed = parse_slot_function(p.function)
+        if parsed is not None:
+            party_by_slot.setdefault(parsed[0], p.party.strip())
+    numbers = ballot_numbers(registry)
+    printed = {s: numbers.get(party, 0) for s, party in party_by_slot.items()}
+    if 0 in printed.values() or len(set(printed.values())) != len(printed):
+        printed = {s: s for s in party_by_slot}
+    return [
+        (f"{printed[s]})", [
+            (slot_function(MEMBER_LABEL, s), MEMBER_LABEL),
+            (slot_function(SUBSTITUTE_LABEL, s), SUBSTITUTE_LABEL),
+        ])
+        for s in sorted(printed, key=printed.__getitem__)
+    ]
+
+
+def with_ballot_number(
+    func: str, party: str, registry: CandidaciesRegistry,
+) -> str:
+    """`func` ("ЧЛАН [1]") with its slot number replaced by the ballot
+    number of `party`, so an измена names the same seat the решење did.
+    Unchanged when the party isn't in the registry."""
+    m = _FUNC_RE.match(func.strip())
+    number = ballot_numbers(registry).get(party.strip())
+    return slot_function(m.group(1), number) if m and number else func
+
+
+def function_for_party(
+    func: str, party: str, registry: CandidaciesRegistry,
+) -> str:
+    """The function key `party` owns NOW, for a row read from its form.
+
+    A form carries the slot number that was current when it was
+    generated. If numbers have since changed, trusting it would credit
+    this list's members to whichever list holds that number today. The
+    form also names its list, and that is what decides. Falls back to
+    `func` when the party is unknown (e.g. its ID was renamed).
+    Call after canonical_slots() has assigned the slots.
+    """
+    m = _FUNC_RE.match(func.strip())
+    entity = registry.entity_by_id(party.strip())
+    if not m or entity is None:
+        return func
+    slot = canonical_entity(entity, registry.entities).slot_index
+    return slot_function(m.group(1), slot) if slot > 0 else func
 
 
 # ── Allocation builder ────────────────────────────────────────────────

@@ -2268,8 +2268,40 @@ class ElectionSettingsTab(QWidget):
             return
         self._entity_level_filter = self.level_combo.currentData() or ""
         self._entity_filter = ""
+        self._apply_proposer_labels()
         self._refresh_entities_view()
         self._refresh_candidates_view()
+
+    def _proposer_word(self) -> str:
+        """'presidential' when the picker shows the presidential level
+        (direct election: candidate proposers, no lists — ЗИПР чл. 12),
+        'mixed' when all levels are shown and one is presidential,
+        otherwise 'list'."""
+        level = getattr(self, "_entity_level_filter", "")
+        if level == "presidential":
+            return "presidential"
+        pres_cb = getattr(self, "_type_checks", {}).get("presidential")
+        if not level and pres_cb is not None and pres_cb.isChecked():
+            return "mixed"
+        return "list"
+
+    def _apply_proposer_labels(self) -> None:
+        if not hasattr(self, "_entities_section"):
+            return
+        kind = self._proposer_word()
+        if kind == "presidential":
+            title, add, col = (self.tr("Candidate proposers"), self.tr("Add proposer"),
+                               self.tr("Proposer ID"))
+        elif kind == "mixed":
+            title, add, col = (self.tr("Lists and candidate proposers"), self.tr("Add proposer"),
+                               self.tr("Proposer ID"))
+        else:
+            title, add, col = self.tr("Electoral lists"), self.tr("Add list"), self.tr("List ID")
+        self._entities_section.set_title(title)
+        self.btn_add_entity.setText(add)
+        item = self.entities_table.table.horizontalHeaderItem(0)
+        if item is not None:
+            item.setText(col)
 
     def _on_entity_selected(self) -> None:
         """Update candidates filter from the selected entity row (card 3 → 4)."""
@@ -2319,7 +2351,8 @@ class ElectionSettingsTab(QWidget):
 
         ed_id = QLineEdit(d.get("entity_id", ""))
         ed_id.setPlaceholderText(self.tr("e.g. sns-parliamentary"))
-        form.addRow(self.tr("List ID:"), ed_id)
+        presidential = (d.get("level") or self._entity_level_filter) == "presidential"
+        form.addRow(self.tr("Proposer ID:") if presidential else self.tr("List ID:"), ed_id)
 
         # SingleLineEdit(multiline=True) — unlike party full names
         # (SingleLineEdit(wrap=True), which only visually wraps and
@@ -2331,7 +2364,8 @@ class ElectionSettingsTab(QWidget):
         # in Решења/Измене (see core/phase3_docx.py's _add_run_lines,
         # which renders those newlines as real Word line breaks).
         ed_name = SingleLineEdit(d.get("name", ""), multiline=True)
-        ed_name.setPlaceholderText(self.tr("Full list name"))
+        ed_name.setPlaceholderText(
+            self.tr("Full proposer name") if presidential else self.tr("Full list name"))
         form.addRow(self.tr("Name:"), ed_name)
 
         cb_type = QComboBox()
@@ -2411,7 +2445,9 @@ class ElectionSettingsTab(QWidget):
 
     def _add_entity_row(self) -> None:
         pre = {"level": self._entity_level_filter} if self._entity_level_filter else None
-        values = self._entity_dialog(self.tr("New list"), initial=pre)
+        title = (self.tr("New list") if self._proposer_word() == "list"
+                 else self.tr("New proposer"))
+        values = self._entity_dialog(title, initial=pre)
         if not values or not values["entity_id"]:
             return
         # Duplicate ID guard.
@@ -2434,7 +2470,8 @@ class ElectionSettingsTab(QWidget):
         cur = self._visible_entity_rows[idx]
         eid_label = cur.get("entity_id", "?")
         values = self._entity_dialog(
-            self.tr("Edit list {eid}").format(eid=eid_label), initial=cur,
+            (self.tr("Edit list {eid}") if cur.get("level") != "presidential"
+             else self.tr("Edit proposer {eid}")).format(eid=eid_label), initial=cur,
         )
         if not values or not values["entity_id"]:
             return
@@ -2445,6 +2482,8 @@ class ElectionSettingsTab(QWidget):
             None,
         )
         if global_idx is not None:
+            # Still the same list, even if its ID was changed.
+            values["slot_index"] = self._entity_slot(cur)
             self._entity_rows[global_idx] = values
         self._refresh_entities_view()
         self._mark_dirty()
@@ -2592,6 +2631,15 @@ class ElectionSettingsTab(QWidget):
         self._refresh_candidates_view()
         self._mark_dirty()
 
+    def _entity_slot(self, row: dict) -> int:
+        """The list's permanent slot number. The saved registry comes
+        first: Phase 1/2 may have assigned it after this tab loaded its
+        rows. Dropping it would renumber every list on the next run,
+        while forms already sent out still carry the old numbers."""
+        ec = self.state.election
+        saved = ec.candidacies.entity_by_id(row.get("entity_id", "")) if ec else None
+        return (saved.slot_index if saved else 0) or int(row.get("slot_index") or 0)
+
     def _collect_candidacies(self) -> CandidaciesRegistry:
         """Build a CandidaciesRegistry from the current UI state."""
         return CandidaciesRegistry(
@@ -2603,6 +2651,7 @@ class ElectionSettingsTab(QWidget):
                     level=r.get("level", "local"),
                     submission_order=int(r.get("submission_order") or 0),
                     linked_to_entity_id=r.get("linked_to_entity_id", ""),
+                    slot_index=self._entity_slot(r),
                     email=r.get("email", ""),
                     phone=r.get("phone", ""),
                 )
