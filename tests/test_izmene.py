@@ -814,6 +814,14 @@ def test_gui_evs_to_records_skips_no_op_correction() -> None:
     assert _evs_to_records(evs) == []
 
 
+def _item_segs(rec):
+    from biracki_odbor.config import dispozitiv
+    from biracki_odbor.core.izmene_docx import IzmenaSpec, dispozitiv_values, item_segments
+    spec, oik, ec = IzmenaSpec(), _make_oik(1), _make_election_with_auth()
+    return item_segments(1, rec, dispozitiv.load("izmena", "stalni"),
+                         dispozitiv_values(spec, oik, ec), spec, ec, "")
+
+
 def test_gui_item_html_correction_does_not_say_imenuje() -> None:
     from biracki_odbor.core.izmene_docx import IzmenaRecord
     from biracki_odbor.gui.tabs.izmene import _izmena_item_html
@@ -822,7 +830,7 @@ def test_gui_item_html_correction_does_not_say_imenuje() -> None:
         old_name="Стеван Стевић", function="ПРЕДСЕДНИКА", new_name="Стеван Стевић",
         old_place="Уб", new_place="Мионица", party="СНС", is_correction=True,
     )
-    html = _izmena_item_html(1, rec)
+    html = _izmena_item_html(1, rec, _item_segs(rec))
     assert "именује" not in html
     assert "Уб" in html and "Мионица" in html
 
@@ -871,7 +879,7 @@ def test_gui_item_html_chairman_lapse_flags_separate_document() -> None:
         new_name="Јован Јовановић", new_place="Мионица", party="СНС",
         is_chairman_lapse=True,
     )
-    html = _izmena_item_html(1, rec)
+    html = _izmena_item_html(1, rec, _item_segs(rec))
     assert "засебан документ" in html
     assert "Стеван Стевић" in html and "Јован Јовановић" in html
 

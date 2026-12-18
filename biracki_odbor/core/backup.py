@@ -96,6 +96,10 @@ DEFAULT_INCLUDE: tuple[str, ...] = (
     # User-editable amendment (izmena) obrazloženje templates.
     "izmena_obrazlozenje_stalni.json",
     "izmena_obrazlozenje_prosireni.json",
+    "dispozitiv_resenje_stalni.json",
+    "dispozitiv_resenje_prosireni.json",
+    "dispozitiv_izmena_stalni.json",
+    "dispozitiv_izmena_prosireni.json",
     # Popunjeni import cache/allowlist — see the module docstring's
     # warning above. Not disposable: it gates which files Phase 2 will
     # aggregate and holds provenance data found nowhere else.

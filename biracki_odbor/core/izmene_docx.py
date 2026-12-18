@@ -30,7 +30,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
-from biracki_odbor.config import candidacies, proposer
+from biracki_odbor.config import candidacies, dispozitiv, proposer
 from biracki_odbor.config.commission import commission_terms
 from biracki_odbor.config.obrazlozenje import commission_placeholders
 from biracki_odbor.config.election import ElectionConfig
@@ -307,55 +307,61 @@ def printed_records(
     ]
 
 
-def _correction_segments(i: int, rec: IzmenaRecord) -> list[tuple[str, bool]]:
-    """Disposition text for a same-person data fix (JMBG unchanged).
+def _item_template_id(rec: IzmenaRecord) -> str:
+    """Which dispositive text words this change.
 
-    Never phrased as "уместо X именује Y" — the person's seat isn't
-    changing hands, so that reads as OIK un-appointing and re-appointing
-    them to themselves. Instead states plainly which stored value was
-    wrong and what it's corrected to, for whichever of name/place
-    actually differ (either or both).
-    """
+    A same-person data fix (JMBG unchanged) is never phrased as "уместо X
+    именује Y" — the seat isn't changing hands. It states which stored
+    value was wrong and what it's corrected to."""
+    if rec.is_chairman_lapse:
+        return "clan-41"
+    if not rec.is_correction:
+        return "zamena"
     name_changed = rec.old_name != rec.new_name
     place_changed = rec.old_place != rec.new_place
-    identifier = rec.new_name or rec.old_name
-
     if name_changed and place_changed:
-        return [
-            (f"{i}) исправљају се подаци за ", False),
-            (rec.function, True),
-            (f" {identifier}", False),
-            (": уместо „", False),
-            (rec.old_name, True),
-            ("” уписује се: „", False),
-            (rec.new_name, True),
-            ("”; уместо „", False),
-            (rec.old_place, True),
-            ("” уписује се: „", False),
-            (rec.new_place, True),
-            ("”;", False),
-        ]
-    if place_changed:
-        return [
-            (f"{i}) исправља се податак о пребивалишту за ", False),
-            (rec.function, True),
-            (f" {identifier}", False),
-            (": уместо „", False),
-            (rec.old_place, True),
-            ("” уписује се: „", False),
-            (rec.new_place, True),
-            ("”;", False),
-        ]
-    # name_changed (or no textual difference at all — still state it plainly)
-    return [
-        (f"{i}) исправља се податак о имену и презимену за ", False),
-        (rec.function, True),
-        (": уместо „", False),
-        (rec.old_name, True),
-        ("” уписује се: „", False),
-        (rec.new_name, True),
-        ("”;", False),
-    ]
+        return "ispravka-oba"
+    return "ispravka-mesto" if place_changed else "ispravka-ime"
+
+
+def item_segments(
+    i: int, rec: IzmenaRecord, paragraphs: list, values: dict,
+    spec: "IzmenaSpec", election: ElectionConfig, nacelnik_name: str,
+) -> list[tuple[str, bool]]:
+    """One change as the document prints it. `rec` must already be a
+    printed_records() result. Shared with the on-screen preview."""
+    return dispozitiv.segments(
+        dispozitiv.fixed(paragraphs, _item_template_id(rec)),
+        {
+            **values,
+            "rb": i,
+            "funkcija": rec.function,
+            "staro_ime": rec.old_name,
+            # A residence fix of someone with no new name recorded.
+            "novo_ime": rec.new_name or (rec.old_name if rec.is_correction else ""),
+            "mesto": rec.new_place,
+            "staro_mesto": rec.old_place,
+            "predlog": _party_proposal_text(
+                rec.party, election, spec.slug, spec.issue_date, nacelnik_name,
+                appointed_by_nacelnik=rec.appointed_by_nacelnik,
+            ),
+        },
+    )
+
+
+def dispozitiv_values(
+    spec: "IzmenaSpec", oik: OikConstants, election: ElectionConfig,
+) -> dict[str, object]:
+    return {
+        **dispozitiv.general_values(
+            composition=("проширеном саставу" if spec.slug == "prosireni"
+                         else "сталном саставу"),
+            bm_number=spec.bm_number, municipality=oik.municipality,
+            terms=commission_terms(oik.municipality), election=election,
+        ),
+        "broj_resenja": spec.original_broj,
+        "datum_resenja": spec.original_date,
+    }
 
 
 # ── Seed obrazlozenje paragraphs for izmena documents ───────────────────────
@@ -570,7 +576,6 @@ def build_izmena_document(
             "О ИЗМЕНАМА РЕШЕЊА О ИМЕНОВАЊУ ЧЛАНОВА И ЗАМЕНИКА ЧЛАНОВА БИРАЧКОГ ОДБОРА"
         )
         composition_upper = "У ПРОШИРЕНОМ САСТАВУ"
-        composition_lower = "проширеном саставу"
     else:
         subtitle = (
             "О ИЗМЕНИ" if is_chairman_lapse_doc else "О ИЗМЕНАМА"
@@ -579,7 +584,6 @@ def build_izmena_document(
             " И ЊИХОВИХ ЗАМЕНИКА"
         )
         composition_upper = "У СТАЛНОМ САСТАВУ"
-        composition_lower = "сталном саставу"
 
     auth_number = doc_info.authorization_number
     auth_date = doc_info.authorization_date
@@ -675,65 +679,27 @@ def build_izmena_document(
     _add_para(doc, spec.bm_name.upper(), bold=True, align=CENTER)
     _add_para(doc)
 
-    # ── Disposition ──────────────────────────────────────────────────────────
-    chairman_lapse_proposal = ""
+    # ── Disposition — operator-editable text (config/dispozitiv.py) ──────────
+    paragraphs = dispozitiv.load(dispozitiv.IZMENA, spec.slug)
+    values = dispozitiv_values(spec, oik, election)
+
+    def _item(i: int, rec: IzmenaRecord) -> None:
+        _add_mixed_para(doc, item_segments(
+            i, rec, paragraphs, values, spec, election, oik.nacelnik_proposal_name,
+        ), align=JUSTIFY)
+
     if is_chairman_lapse_doc:
-        rec = spec.records[0]
-        chairman_lapse_proposal = _party_proposal_text(
-            rec.party, election, spec.slug, issue_date, oik.nacelnik_proposal_name,
-            appointed_by_nacelnik=rec.appointed_by_nacelnik,
-        )
         # One continuous sentence — the official "1 3" template has no
         # colon + numbered-item split, unlike the generic ст. 1 track.
-        _add_mixed_para(doc, [
-            ("1. Мења се Решење о именовању председника и чланова бирачког одбора и"
-             f" њихових заменика у {composition_lower} за бирачко место број ", False),
-            (f"{bm_num_str}.", True),
-            (f" {terms.in_unit}, ", False),
-            (f"број {spec.original_broj} од {spec.original_date}", True),
-            (", тако што се у бирачки одбор, уместо ", False),
-            (rec.old_name, True),
-            (", за ", False),
-            (rec.function, True),
-            (" именује: ", False),
-            (rec.new_name, True),
-            (f" из {rec.new_place} ", False),
-            (chairman_lapse_proposal, False),
-            (".", False),
-        ], align=JUSTIFY)
+        _item(1, spec.records[0])
     else:
-        _add_mixed_para(doc, [
-            ("1. Мења се Решење о именовању председника и чланова бирачког одбора и"
-             f" њихових заменика у {composition_lower} за бирачко место број ", False),
-            (f"{bm_num_str}.", True),
-            (f" {terms.in_unit}, ", False),
-            (f"број {spec.original_broj} од {spec.original_date}", True),
-            (", тако што се у бирачки одбор:", False),
-        ], align=JUSTIFY)
-
+        _add_mixed_para(
+            doc, dispozitiv.segments(dispozitiv.fixed(paragraphs, "uvod"), values),
+            align=JUSTIFY)
         for i, rec in enumerate(spec.records, start=1):
-            if rec.is_correction:
-                _add_mixed_para(doc, _correction_segments(i, rec), align=JUSTIFY)
-                continue
-            proposal = _party_proposal_text(
-                rec.party, election, spec.slug, issue_date, oik.nacelnik_proposal_name,
-                appointed_by_nacelnik=rec.appointed_by_nacelnik,
-            )
-            _add_mixed_para(doc, [
-                (f"{i}) уместо ", False),
-                (rec.old_name, True),
-                (", за ", False),
-                (rec.function, True),
-                (" именује: ", False),
-                (rec.new_name, True),
-                (f" из {rec.new_place} ", False),
-                (proposal, False),
-                (";", False),
-            ], align=JUSTIFY)
-
-    _add_para(doc, "2. Ово решење објавити у Службеном гласнику Републике Србије.",
-              align=JUSTIFY)
-    _add_para(doc, "3. Решење је коначно и примењује се одмах.", align=JUSTIFY)
+            _item(i, rec)
+    for p in dispozitiv.closing(dispozitiv.IZMENA, paragraphs):
+        _add_mixed_para(doc, dispozitiv.segments(p, values), align=JUSTIFY)
 
     # ── Образложење ──────────────────────────────────────────────────────────
     # page_break_before matches the original resenja (phase3_docx) -- without

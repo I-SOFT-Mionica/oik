@@ -4,6 +4,12 @@
 
 Формат: [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/), верзионисање по [SemVer](https://semver.org/lang/sr/).
 
+## 0.107.0 (2026-12-17)
+
+* fix(resenja): coordinated only for several elections; extended amendment names no president ([715ce96](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/715ce96))
+* feat(izmene): amendments are published and take effect like the decision ([146474d](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/146474d))
+* feat(resenja): editable dispositive in Решења and Измене, foldable sections ([b78ded0](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/b78ded0))
+
 ## <small>0.106.2 (2026-12-14)</small>
 
 * fix(prosireni): decisions use the candidate's own name and ballot order ([43c9d72](https://github.com/I-SOFT-Mionica/biracki-odbor/commit/43c9d72))

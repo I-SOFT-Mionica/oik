@@ -203,6 +203,19 @@ def preflight_phase3(
             detail=err,
         ))
 
+    # Point 1 reworded without the polling-station number: every decision
+    # would read the same.
+    from biracki_odbor.config import dispozitiv
+    point_1 = dispozitiv.fixed(
+        dispozitiv.load(dispozitiv.RESENJE, spec.slug if spec else "stalni"), "imenovanje")
+    for code in dispozitiv.check(dispozitiv.RESENJE, point_1)[0]:
+        report.add(Issue(
+            code=Codes.DISPOSITIVE_CODE_MISSING,
+            message_sr=message(Codes.DISPOSITIVE_CODE_MISSING, detail=f"{{{code}}}"),
+            severity="warning",
+            detail=f"{{{code}}}",
+        ))
+
     # A reasoning saved before presidential wording existed still names
     # only list submitters; the user owns that file, so warn, never rewrite.
     from biracki_odbor.config import proposer

@@ -57,6 +57,13 @@ class _AutoResizingPlainTextEdit(QPlainTextEdit):
         if self.height() != clamped:
             self.setFixedHeight(clamped)
 
+    def showEvent(self, event) -> None:  # noqa: N802
+        # Filled while its section was folded: no line had been laid out
+        # yet, so the height was a guess.
+        super().showEvent(event)
+        from PySide6.QtCore import QTimer
+        QTimer.singleShot(0, self.fit_to_content)
+
     def resizeEvent(self, event) -> None:  # noqa: N802
         super().resizeEvent(event)
         # Width changes re-wrap the text, changing the wrapped line count —
@@ -85,8 +92,14 @@ class ObrazlozenjeCard(QFrame):
         on_remove,
         on_move_up,
         on_move_down,
+        title: str = "",
+        fixed: bool = False,
+        codes: tuple[str, ...] = (),
         parent=None,
     ) -> None:
+        """`title` replaces the paragraph id in the header; `fixed` cards
+        can only be reworded (no show/move/remove); `codes` are listed
+        under the text."""
         super().__init__(parent)
         from biracki_odbor.config import obrazlozenje as obr_mod
 
@@ -100,10 +113,13 @@ class ObrazlozenjeCard(QFrame):
 
         # Header row: id label + optional checkbox + reorder/delete buttons
         top = QHBoxLayout()
-        id_lbl = QLabel(f'<small style="color:#888"><code>{paragraph.id}</code></small>')
+        id_lbl = QLabel(f'<small style="color:#888"><code>{paragraph.id}</code></small>'
+                        if not title else f"<b>{title}</b>")
         id_lbl.setTextFormat(Qt.TextFormat.RichText)
-        top.addWidget(id_lbl)
-        top.addStretch()
+        id_lbl.setWordWrap(bool(title))
+        top.addWidget(id_lbl, stretch=1 if title else 0)
+        if not title:
+            top.addStretch()
         self.cb_show = ToggleSwitch(QCoreApplication.translate("ObrazlozenjeFeature", "Show"))
         self.cb_show.setChecked(not paragraph.optional)
         self.cb_show.setToolTip(QCoreApplication.translate(
@@ -134,6 +150,9 @@ class ObrazlozenjeCard(QFrame):
         btn_del.clicked.connect(lambda: on_remove(self))
         top.addWidget(btn_del)
         root.addLayout(top)
+        if fixed:
+            for w in (self.cb_show, btn_up, btn_down, btn_del):
+                w.hide()
 
         self.editor = _AutoResizingPlainTextEdit(
             self._MIN_EDITOR_HEIGHT, self._MAX_EDITOR_HEIGHT,
@@ -156,6 +175,24 @@ class ObrazlozenjeCard(QFrame):
 
         self.editor.focusOutEvent = _focus_out
         root.addWidget(self.editor)
+        if codes:
+            lbl_codes = QLabel(" ".join(f"{{{c}}}" for c in codes))
+            lbl_codes.setObjectName("MutedLabel")
+            lbl_codes.setWordWrap(True)
+            lbl_codes.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            root.addWidget(lbl_codes)
+        self.lbl_warning = QLabel()
+        self.lbl_warning.setObjectName("WarnLabel")
+        self.lbl_warning.setWordWrap(True)
+        self.lbl_warning.hide()
+        root.addWidget(self.lbl_warning)
+
+    def set_warning(self, text: str) -> None:
+        self.lbl_warning.setText(text)
+        if text:
+            self.lbl_warning.show()
+        else:
+            self.lbl_warning.hide()
 
     def _apply_style(self, active: bool) -> None:
         border_color = "#2F5496" if active else "#AAAAAA"

@@ -31,6 +31,7 @@ from docx.oxml.ns import qn
 from docx.shared import Emu, Pt
 
 from biracki_odbor.config.commission import commission_terms
+from biracki_odbor.config import dispozitiv as dispozitiv_mod
 from biracki_odbor.config import obrazlozenje as obrazlozenje_mod
 from biracki_odbor.config.declension import (
     parse_serbian_date, place_preposition, place_to_genitive,
@@ -344,7 +345,6 @@ def _build_document(
     chairman = oik.chairman
     terms = commission_terms(mun)
     expanded = election.election.expanded_types(mun.name, terms.local_assembly)
-    types_joined = " и ".join(t_lower for t_lower, _ in expanded)
 
     doc = Document()
 
@@ -526,19 +526,17 @@ def _build_document(
     run = bot_para.add_run("(назив и адреса бирачког места)")
     _set_run_font(run, size_pt=SMALL_PT)
 
-    # ── Point 1 — selective bold per reference: only "бирачко место број N."
-    # is emphasized; the surrounding narrative is in regular weight.
+    # ── Dispositive — operator-editable text (config/dispozitiv.py) around
+    # the generated members table.
+    dispozitiv = dispozitiv_mod.load(dispozitiv_mod.RESENJE, spec.slug)
+    dispozitiv_values = dispozitiv_mod.general_values(
+        composition=spec.resenja_item_i_intro, bm_number=bm_number,
+        municipality=mun, terms=terms, election=election,
+    )
     _add_mixed_para(
         doc,
-        [
-            (
-                f"1. У бирачки одбор у {spec.resenja_item_i_intro} за координирано спровођење "
-                f"{types_joined} расписаних за {election.election.dates.date_full}, за ",
-                False,
-            ),
-            (f"бирачко место број {bm_number}.", True),
-            (f" {terms.in_unit}  именују се:", False),
-        ],
+        dispozitiv_mod.segments(
+            dispozitiv_mod.fixed(dispozitiv, "imenovanje"), dispozitiv_values),
         align=WD_ALIGN_PARAGRAPH.JUSTIFY,
     )
 
@@ -671,25 +669,12 @@ def _build_document(
                 _add_para(doc, d_line,
                           align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 
-    # ── Point 2 ──
-    _add_mixed_para(
-        doc,
-        [
-            ("2", True),
-            (". Ово решење објављује се на веб-презентацији Републичке изборне комисије.", False),
-        ],
-        align=WD_ALIGN_PARAGRAPH.JUSTIFY,
-    )
-
-    # ── Point 3 ──
-    _add_mixed_para(
-        doc,
-        [
-            ("3.", True),
-            (" Ово решење ступа на снагу даном објављивања.", False),
-        ],
-        align=WD_ALIGN_PARAGRAPH.JUSTIFY,
-    )
+    # ── Points 2, 3, … ──
+    for p in dispozitiv_mod.closing(dispozitiv_mod.RESENJE, dispozitiv):
+        _add_mixed_para(
+            doc, dispozitiv_mod.segments(p, dispozitiv_values),
+            align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+        )
 
     # ── Образложење (forced onto page 2 via page-break-before).
     # Run-level letter-spacing 80 (4pt apart) renders the glyphs visually

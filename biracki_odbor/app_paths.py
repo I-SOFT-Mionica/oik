@@ -244,6 +244,12 @@ def izmena_obrazlozenje_path_for(slug: str) -> Path:
     return home() / f"izmena_obrazlozenje_{slug}.json"
 
 
+def dispozitiv_path_for(doc: str, slug: str) -> Path:
+    """Edited dispositive ("resenje"/"izmena") of one workflow. Absent
+    until the operator changes something — see config/dispozitiv.py."""
+    return home() / f"dispozitiv_{doc}_{slug}.json"
+
+
 def generation_log_path() -> Path:
     """Path to the per-election-cycle generation tracking file."""
     return home() / "generation_log.json"

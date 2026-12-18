@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from biracki_odbor import app_paths
-from biracki_odbor.config import proposer
+from biracki_odbor.config import dispozitiv, proposer
 from biracki_odbor.config.commission import commission_terms, terms_for, vrsta_for
 from biracki_odbor.config.declension import (
     format_serbian_date, parse_serbian_date, to_genitive,
@@ -32,9 +32,9 @@ from biracki_odbor.config.declension import (
 from biracki_odbor.core.izmene_docx import (
     CHAIRMAN_LAPSE_REASONS, IzmenaRecord, IzmenaSpec, _CHAIRMAN_FUNCTION_FULL,
     _CHAIRMAN_FUNCTIONS, format_amendment_broj, generate_izmena,
-    group_records_by_variant, load_all_post_rik_changes,
-    load_izmena_obrazlozenje, printed_records, record_variant,
-    render_izmena_obrazlozenje,
+    dispozitiv_values, group_records_by_variant, item_segments,
+    load_all_post_rik_changes, load_izmena_obrazlozenje, printed_records,
+    record_variant, render_izmena_obrazlozenje,
 )
 from biracki_odbor.gui.tabs.prestanak_panel import PrestanakPanel
 from biracki_odbor.core.phase3_docx import format_broj
@@ -43,14 +43,16 @@ from biracki_odbor.gui.app_state import AppState
 from biracki_odbor.gui.widgets.banner import StatusBanner
 from biracki_odbor.gui.widgets.collapsible_section import CollapsibleSection
 from biracki_odbor.gui.widgets.date_picker import make_date_picker
+from biracki_odbor.gui.widgets.dispozitiv_editor import DispozitivEditor
 from biracki_odbor.gui.widgets.obrazlozenje_card import ObrazlozenjeCard
 from biracki_odbor.gui.widgets.paginated_preview import (
-    PaginatedPreview, anchor_marker, pt_margin_css,
+    PaginatedPreview, anchor_marker, pt_margin_css, segments_html,
 )
 from biracki_odbor.gui.widgets.spacing_bar import DocumentSpacingBar
 from biracki_odbor.gui.widgets.toggle_switch import ToggleSwitch
 from biracki_odbor.logging_setup import log_timing
 
+from dataclasses import replace
 from datetime import datetime as _dt_cls
 
 
@@ -85,13 +87,6 @@ def _section_label(text: str) -> QLabel:
     lbl = QLabel(text)
     lbl.setObjectName("SectionLabel")
     return lbl
-
-
-def _div() -> QFrame:
-    line = QFrame()
-    line.setFrameShape(QFrame.Shape.HLine)
-    line.setFrameShadow(QFrame.Shadow.Sunken)
-    return line
 
 
 def _evs_to_records(evs: list[dict]) -> list[IzmenaRecord]:
@@ -148,11 +143,18 @@ def _evs_to_records(evs: list[dict]) -> list[IzmenaRecord]:
     return records
 
 
-def _izmena_item_html(i: int, r: IzmenaRecord) -> str:
-    """Preview line for one disposition item — mirrors the phrasing
-    choice in core.izmene_docx's document renderer (same person
-    correction vs. actual membership substitution) so the preview never
-    shows text the generated .docx won't actually contain."""
+def _with_dots(r: IzmenaRecord) -> IzmenaRecord:
+    """Shows what isn't filled in yet, in the preview only."""
+    return replace(r, **{
+        f: getattr(r, f) or "…"
+        for f in ("old_name", "new_name", "function", "new_place", "old_place")
+    })
+
+
+def _izmena_item_html(i: int, r: IzmenaRecord, segments: list[tuple[str, bool]]) -> str:
+    """Preview line for one change; `segments` come from the document
+    generator's own item_segments()."""
+    text = segments_html(segments)
     if r.is_chairman_lapse:
         # The actual document for this record is a wholly different,
         # single-item решење (чл. 41. ст. 2.: own title, legal basis,
@@ -161,37 +163,9 @@ def _izmena_item_html(i: int, r: IzmenaRecord) -> str:
         # another numbered item in THIS document.
         return (
             f"{i}) <i>[посебно решење по чл. 41. ст. 2 — биће генерисано"
-            f" као засебан документ]</i> уместо <b>{r.old_name or '…'}</b>,"
-            f" за <b>{r.function or '…'}</b> именује:"
-            f" <b>{r.new_name or '…'}</b> из {r.new_place or '…'}"
+            f" као засебан документ]</i> {text}"
         )
-    if r.is_correction:
-        name_changed = r.old_name != r.new_name
-        place_changed = r.old_place != r.new_place
-        identifier = r.new_name or r.old_name
-        if name_changed and place_changed:
-            return (
-                f"{i}) исправљају се подаци за <b>{r.function or '…'}</b>"
-                f" {identifier}: уместо „<b>{r.old_name}</b>” уписује се:"
-                f" „<b>{r.new_name}</b>”; уместо „<b>{r.old_place}</b>”"
-                f" уписује се: „<b>{r.new_place}</b>”;"
-            )
-        if place_changed:
-            return (
-                f"{i}) исправља се податак о пребивалишту за"
-                f" <b>{r.function or '…'}</b> {identifier}: уместо"
-                f" „<b>{r.old_place}</b>” уписује се: „<b>{r.new_place}</b>”;"
-            )
-        return (
-            f"{i}) исправља се податак о имену и презимену за"
-            f" <b>{r.function or '…'}</b>: уместо „<b>{r.old_name}</b>”"
-            f" уписује се: „<b>{r.new_name}</b>”;"
-        )
-    return (
-        f"{i}) уместо <b>{r.old_name or '…'}</b>,"
-        f" за <b>{r.function or '…'}</b> именује:"
-        f" <b>{r.new_name or '…'}</b> из {r.new_place or '…'};"
-    )
+    return text
 
 
 # The three corrections-log-driven legal tracks this step groups changes
@@ -375,11 +349,11 @@ class IzmenaPanel(QWidget):
         self._left_scroll = QScrollArea()
         self._left_scroll.setWidgetResizable(True)
         self._left_scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self._left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         left_container = QWidget()
         self._left_scroll.setWidget(left_container)
         self._left_layout = QVBoxLayout(left_container)
-        self._left_layout.setContentsMargins(16, 8, 16, 16)
+        self._left_layout.setContentsMargins(0, 8, 4, 16)
         self._left_layout.setSpacing(10)
 
         # Two swappable editors share this one column + the one preview
@@ -827,9 +801,26 @@ class IzmenaPanel(QWidget):
         left.addWidget(hint)
 
         self._build_details_section(left)
-        self._build_legal_basis_section(left)
+
+        # Foldable sections, in the order of the document's own parts.
+        def section(title: str, *, expanded: bool) -> CollapsibleSection:
+            sec = CollapsibleSection(title, initially_expanded=expanded)
+            sec.content_layout().setContentsMargins(8, 8, 8, 10)  # narrow pane
+            left.addWidget(sec)
+            return sec
+
+        self.sec_preamble = section(
+            QCoreApplication.translate("IzmeneFeature", "Preamble"), expanded=True)
+        self._build_legal_basis_section(self.sec_preamble.content_layout())
+        self.sec_dispositive = section(
+            QCoreApplication.translate("IzmeneFeature", "Dispositive"), expanded=False)
+        self.dispozitiv = DispozitivEditor(dispozitiv.IZMENA, self._spec.slug)
+        self.dispozitiv.changed.connect(self._refresh_preview)
+        self.sec_dispositive.content_layout().addWidget(self.dispozitiv)
+        self.sec_rationale = section(
+            QCoreApplication.translate("IzmeneFeature", "Rationale"), expanded=False)
+        self._build_obrazlozenje_section(self.sec_rationale.content_layout())
         self._build_auth_section(left)
-        self._build_obrazlozenje_section(left)
         left.addStretch(1)
 
     def _build_details_section(self, left: QVBoxLayout) -> None:
@@ -862,7 +853,6 @@ class IzmenaPanel(QWidget):
         left.addLayout(issue_form)
 
     def _build_legal_basis_section(self, left: QVBoxLayout) -> None:
-        left.addWidget(_div())
         left.addWidget(_section_label(QCoreApplication.translate("IzmeneFeature","Legal basis (Правни основ)")))
 
         self.ed_legal_basis = QPlainTextEdit()
@@ -897,10 +887,6 @@ class IzmenaPanel(QWidget):
     def _build_auth_section(self, left: QVBoxLayout) -> None:
         section = CollapsibleSection(
             QCoreApplication.translate("IzmeneFeature", "Овлашћење"),
-            QCoreApplication.translate(
-                "IzmeneFeature",
-                "ко потписује сва решења — стална, проширена, измене и престанак функције",
-            ),
         )
         left.addWidget(section)
 
@@ -908,6 +894,15 @@ class IzmenaPanel(QWidget):
         body_vbox = QVBoxLayout(body)
         body_vbox.setContentsMargins(0, 0, 0, 0)
         body_vbox.setSpacing(8)
+        # In the body, where it can wrap: as a header subtitle it made the
+        # whole pane wider than its space and cut off every field.
+        who = QLabel(QCoreApplication.translate(
+            "IzmeneFeature",
+            "ко потписује сва решења — стална, проширена, измене и престанак функције",
+        ))
+        who.setObjectName("MutedLabel")
+        who.setWordWrap(True)
+        body_vbox.addWidget(who)
 
         self.sw_delegated = ToggleSwitch(
             QCoreApplication.translate("IzmeneFeature", "Делегирано — овлашћено лице")
@@ -957,9 +952,6 @@ class IzmenaPanel(QWidget):
         self.sw_delegated.toggled.connect(self._on_auth_radio_changed)
 
     def _build_obrazlozenje_section(self, left: QVBoxLayout) -> None:
-        left.addWidget(_div())
-        left.addWidget(_section_label(QCoreApplication.translate("IzmeneFeature","Образложење paragraphs")))
-
         # Saved before presidential wording existed: names list submitters
         # where a presidential election has candidate proposers.
         self.lbl_wording = QLabel(QCoreApplication.translate(
@@ -1203,6 +1195,12 @@ class IzmenaPanel(QWidget):
                 # here and its paragraph's position in the rendered
                 # output can diverge.
                 self._preview.scroll_to_anchor(f"card_{card.paragraph_id}")
+        card = self.dispozitiv.activate(new)
+        if card is not None:
+            self._left_scroll.ensureWidgetVisible(card)
+            # Items of every kind are in the list right under point 1.
+            if not self._preview.scroll_to_anchor(f"disp_{card.paragraph_id}"):
+                self._preview.scroll_to_anchor("disp_uvod")
         if new is None:
             return
 
@@ -1367,14 +1365,12 @@ class IzmenaPanel(QWidget):
                 " И ЗАМЕНИКА ЧЛАНОВА БИРАЧКОГ ОДБОРА"
             )
             comp_upper = "У ПРОШИРЕНОМ САСТАВУ"
-            comp_lower = "проширеном саставу"
         else:
             subtitle = (
                 "О ИЗМЕНАМА РЕШЕЊА О ИМЕНОВАЊУ ПРЕДСЕДНИКА И ЧЛАНОВА"
                 " БИРАЧКОГ ОДБОРА И ЊИХОВИХ ЗАМЕНИКА"
             )
             comp_upper = "У СТАЛНОМ САСТАВУ"
-            comp_lower = "сталном саставу"
 
         if bm_num is not None:
             amendment_broj = (
@@ -1387,10 +1383,19 @@ class IzmenaPanel(QWidget):
             amendment_broj = "Број: …"
             records = []
 
-        original_ref = (
-            f"<b>број {original_broj} од {original_date}</b>"
-            if original_broj else "<b>…</b>"
-        )
+        disp_paragraphs = dispozitiv.load(dispozitiv.IZMENA, slug)
+        disp_spec = IzmenaSpec(
+            bm_number=bm_num, original_broj=original_broj, original_date=original_date,
+            issue_date=issue_date, slug=slug)
+        disp_values = {
+            k: v or "…" for k, v in dispozitiv_values(disp_spec, oik, election).items()}
+
+        def disp_html(p) -> str:
+            return (
+                anchor_marker(f"disp_{p.id}")
+                + f"<p style='margin:{body_margin}'>"
+                + segments_html(dispozitiv.segments(p, disp_values)) + "</p>"
+            )
 
         station = oik.station_by_bm(bm_num) if bm_num is not None else None
         bm_name = ""
@@ -1399,7 +1404,11 @@ class IzmenaPanel(QWidget):
 
         if records:
             items_html = "".join(
-                f"<p style='margin:{body_margin}'>{_izmena_item_html(i, r)}</p>"
+                f"<p style='margin:{body_margin}'>"
+                + _izmena_item_html(i, r, item_segments(
+                    i, _with_dots(r), disp_paragraphs, disp_values, disp_spec, election,
+                    oik.nacelnik_proposal_name))
+                + "</p>"
                 for i, r in enumerate(records, 1)
             )
         elif bm_num is not None:
@@ -1418,10 +1427,13 @@ class IzmenaPanel(QWidget):
         if hasattr(self, "_cards_layout"):
             from biracki_odbor.config import obrazlozenje as obr_mod
             paragraphs = [c.to_paragraph() for c in self._cards()]
-            self.lbl_wording.setVisible(
+            outdated = (
                 proposer.has_presidential(self.state.election.election.types)
                 and obr_mod.has_fixed_list_wording(paragraphs)
             )
+            if outdated and self.lbl_wording.isHidden():
+                self.sec_rationale.set_expanded(True)  # don't fold a warning away
+            self.lbl_wording.setVisible(outdated)
             rendered = render_izmena_obrazlozenje(
                 paragraphs,
                 use_authorization=use_auth,
@@ -1514,14 +1526,11 @@ class IzmenaPanel(QWidget):
 
 <hr style="margin:8px 0">
 
-<p style="margin:{body_margin}">1. Мења се Решење о именовању председника и чланова бирачког одбора и
-њихових заменика у {comp_lower} за бирачко место број <b>{bm_display}.</b>
-{terms.in_unit}, {original_ref}, тако што се у бирачки одбор:</p>
+{disp_html(dispozitiv.fixed(disp_paragraphs, "uvod"))}
 
 {items_html}
 
-<p style="margin:{body_margin}">2. Ово решење објавити у Службеном гласнику Републике Србије.</p>
-<p style="margin:{body_margin}">3. Решење је коначно и примењује се одмах.</p>
+{"".join(disp_html(p) for p in dispozitiv.closing(dispozitiv.IZMENA, disp_paragraphs))}
 
 <p style="text-align:center;margin-top:16px;page-break-before:always">
   <b>О&nbsp;б&nbsp;р&nbsp;а&nbsp;з&nbsp;л&nbsp;о&nbsp;ж&nbsp;е&nbsp;њ&nbsp;е</b>

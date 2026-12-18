@@ -56,6 +56,15 @@ def pt_margin_css(before_pt: float, after_pt: float) -> str:
     return f"{round(before_pt * PX_PER_PT)}px 0 {round(after_pt * PX_PER_PT)}px 0"
 
 
+def segments_html(segments: list[tuple[str, bool]]) -> str:
+    """(text, bold) runs, as the generators print them, as HTML."""
+    from html import escape
+    return "".join(
+        f"<b>{t}</b>" if bold else t
+        for t, bold in ((escape(text).replace("\n", "<br>"), bold) for text, bold in segments)
+    )
+
+
 def anchor_marker(key: str) -> str:
     """HTML snippet to embed right before a section so
     scroll_to_anchor(key) can find it later. 1px/white so it can never

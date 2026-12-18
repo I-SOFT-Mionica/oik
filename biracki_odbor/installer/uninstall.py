@@ -66,6 +66,10 @@ _USER_DATA_FILES = (
     "corrections_prosireni.log",
     "izmena_obrazlozenje_stalni.json",
     "izmena_obrazlozenje_prosireni.json",
+    "dispozitiv_resenje_stalni.json",
+    "dispozitiv_resenje_prosireni.json",
+    "dispozitiv_izmena_stalni.json",
+    "dispozitiv_izmena_prosireni.json",
 )
 
 # Subdirs that hold user-generated data. Removed wholesale under layer 3.

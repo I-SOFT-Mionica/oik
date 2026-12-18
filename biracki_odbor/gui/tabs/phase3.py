@@ -14,9 +14,10 @@ from PySide6.QtWidgets import (
 )
 
 from biracki_odbor.gui.widgets.toggle_switch import ToggleSwitch
+from biracki_odbor.gui.widgets.dispozitiv_editor import DispozitivEditor
 from biracki_odbor.gui.widgets.obrazlozenje_card import ObrazlozenjeCard
 from biracki_odbor.gui.widgets.paginated_preview import (
-    PaginatedPreview, anchor_marker, pt_margin_css,
+    PaginatedPreview, anchor_marker, pt_margin_css, segments_html,
 )
 from biracki_odbor.gui.widgets.spacing_bar import DocumentSpacingBar
 
@@ -25,7 +26,7 @@ log = logging.getLogger(__name__)
 
 from biracki_odbor import app_paths
 from biracki_odbor.config.commission import commission_terms
-from biracki_odbor.config import declension
+from biracki_odbor.config import declension, dispozitiv as dispozitiv_mod
 from biracki_odbor.core.master_io import read_master
 from biracki_odbor.core.phase3_docx import (
     Phase3Result, format_broj, generate_documents,
@@ -33,6 +34,7 @@ from biracki_odbor.core.phase3_docx import (
 from biracki_odbor.core.workflow import STALNI_SPEC, WorkflowSpec
 from biracki_odbor.gui.app_state import AppState
 from biracki_odbor.gui.widgets.banner import StatusBanner
+from biracki_odbor.gui.widgets.collapsible_section import CollapsibleSection
 from biracki_odbor.gui.widgets.date_picker import make_date_picker
 from biracki_odbor.gui.widgets.validators import (
     int_validator, separator_validator,
@@ -119,11 +121,11 @@ class Phase3Tab(QWidget):
         self._left_scroll.setWidgetResizable(True)
         self._left_scroll.setFrameShape(QFrame.Shape.NoFrame)
         self._left_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self._left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         left_host = QWidget()
-        left = QVBoxLayout(left_host)
-        left.setContentsMargins(0, 0, 8, 0)
-        left.setSpacing(10)
+        page = QVBoxLayout(left_host)
+        page.setContentsMargins(0, 0, 4, 0)
+        page.setSpacing(10)
         self._left_scroll.setWidget(left_host)
         splitter.addWidget(self._left_scroll)
 
@@ -149,34 +151,41 @@ class Phase3Tab(QWidget):
 
         splitter.setStretchFactor(0, 4)
         splitter.setStretchFactor(1, 6)
-        splitter.setSizes([380, 620])
+        splitter.setSizes([403, 597])
 
         split_row.addWidget(splitter, stretch=1)
         root.addLayout(split_row, stretch=1)
 
         # ── Left panel content ─────────────────────────────────────────────
 
-        # Section: Session
-        left.addWidget(self._section_label(self.tr("Session")))
+        # Foldable sections, in the order of the document's own parts.
+        def section(title: str, *, expanded: bool) -> tuple[CollapsibleSection, QVBoxLayout]:
+            sec = CollapsibleSection(title, initially_expanded=expanded)
+            sec.content_layout().setContentsMargins(8, 8, 8, 10)  # narrow pane
+            page.addWidget(sec)
+            return sec, sec.content_layout()
+
+        # Section: Preamble — legal basis + session
+        self.sec_preamble, left = section(self.tr("Preamble"), expanded=True)
         # Date and number on one row: both are short values.
         session_row = QHBoxLayout()
+        session_row.setSpacing(4)
         self.dt_session = make_date_picker()
         self.dt_session.dateChanged.connect(self._on_session_date_changed)
         session_row.addWidget(QLabel(self.tr("Session date:")))
         session_row.addWidget(self.dt_session)
-        session_row.addSpacing(16)
+        session_row.addSpacing(8)
         self.ed_session_number = QLineEdit()
         self.ed_session_number.setPlaceholderText(self.tr("e.g. 5"))
         self.ed_session_number.setValidator(int_validator(min_value=1, max_value=999))
-        self.ed_session_number.setFixedWidth(90)
+        self.ed_session_number.setFixedWidth(64)
         self.ed_session_number.editingFinished.connect(self._save_session_fields)
         session_row.addWidget(QLabel(self.tr("Session number:")))
         session_row.addWidget(self.ed_session_number)
         session_row.addStretch()
         left.addLayout(session_row)
 
-        # Section: Legal basis
-        left.addWidget(self._div())
+        # Legal basis
         left.addWidget(self._section_label(self.tr("Legal basis")))
         self.ed_legal = QPlainTextEdit()
         self.ed_legal.setMinimumHeight(80)
@@ -189,9 +198,15 @@ class Phase3Tab(QWidget):
         )
         left.addWidget(self.ed_legal)
 
+        # Section: Dispositive — points 1, 2, 3 of the decision
+        self.sec_dispositive, left = section(self.tr("Dispositive"), expanded=False)
+        self.dispozitiv = DispozitivEditor(dispozitiv_mod.RESENJE, self._spec.slug)
+        self.dispozitiv.changed.connect(self._refresh_preview)
+        self.dispozitiv.changed.connect(self._refresh_preflight)
+        left.addWidget(self.dispozitiv)
+
         # Section: Rationale — inline paragraph card editor
-        left.addWidget(self._div())
-        left.addWidget(self._section_label(self.tr("Rationale")))
+        self.sec_rationale, left = section(self.tr("Rationale"), expanded=False)
         self._cards_host = QWidget()
         self._cards_layout = QVBoxLayout(self._cards_host)
         self._cards_layout.setContentsMargins(0, 0, 0, 0)
@@ -214,8 +229,7 @@ class Phase3Tab(QWidget):
         left.addLayout(obraz_btns)
 
         # Section: Decision number
-        left.addWidget(self._div())
-        left.addWidget(self._section_label(self.tr("Decision number")))
+        self.sec_number, left = section(self.tr("Decision number"), expanded=True)
         broj_form = QFormLayout()
         broj_form.setLabelAlignment(Qt.AlignmentFlag.AlignRight)
         _broj_tip = self.tr(
@@ -242,7 +256,7 @@ class Phase3Tab(QWidget):
         broj_form.addRow(self.tr("Starting sub-number:"), self.ed_subbroj_start)
         left.addLayout(broj_form)
 
-        left.addStretch(1)
+        page.addStretch(1)
 
         # ── Bottom: generation controls (full-width below splitter) ───────
         gen_box = QWidget()
@@ -346,13 +360,6 @@ class Phase3Tab(QWidget):
         lbl.setObjectName("SectionLabel")
         return lbl
 
-    @staticmethod
-    def _div() -> QFrame:
-        line = QFrame()
-        line.setFrameShape(QFrame.Shape.HLine)
-        line.setFrameShadow(QFrame.Shadow.Sunken)
-        return line
-
     def _wrap_focus_out(self, original, after):
         """Compose a focusOutEvent with a save call after the default handler."""
         def handler(event):
@@ -379,6 +386,10 @@ class Phase3Tab(QWidget):
                 # position here and its paragraph's position in the
                 # rendered output can diverge.
                 self._preview.scroll_to_anchor(f"card_{card.paragraph_id}")
+        card = self.dispozitiv.activate(new)
+        if card is not None:
+            self._left_scroll.ensureWidgetVisible(card)
+            self._preview.scroll_to_anchor(f"disp_{card.paragraph_id}")
         if new is None:
             return
         # Same anchor-jump mechanism for the other left-column fields that
@@ -795,6 +806,22 @@ class Phase3Tab(QWidget):
             + '</div>'
         )
 
+        body_margin = pt_margin_css(fmt.body_before_pt, fmt.body_after_pt)
+        dispozitiv = dispozitiv_mod.load(dispozitiv_mod.RESENJE, self._spec.slug)
+        dispozitiv_values = {
+            k: v or "…" for k, v in dispozitiv_mod.general_values(
+                composition=self._spec.resenja_item_i_intro,
+                bm_number=bm_num_for_title, municipality=mun, terms=terms, election=ec,
+            ).items()
+        }
+
+        def dispozitiv_html(p) -> str:
+            return (
+                f'{anchor_marker(f"disp_{p.id}")}'
+                f'<p style="text-align:justify;margin:{body_margin}">'
+                f'{segments_html(dispozitiv_mod.segments(p, dispozitiv_values))}</p>'
+            )
+
         # BM name/address — table-cell "signature line" preview (structural,
         # not covered by the spacing bar, same as the real member table).
         if stations:
@@ -824,6 +851,10 @@ class Phase3Tab(QWidget):
                 f'<span style="color:#666">{first.address}</span>'
                 f'{count_note}</div>'
             )
+
+            # Point 1 — same text and codes as the document.
+            blocks.append(dispozitiv_html(
+                dispozitiv_mod.fixed(dispozitiv, "imenovanje")))
 
             # Member table — real appointed names for this BM, mirroring
             # core.phase3_docx._build_document()'s member_table loop
@@ -882,13 +913,6 @@ class Phase3Tab(QWidget):
                     + "</table>"
                 )
 
-        # Body-group paragraphs below (RIK provision, points 2-3, legal
-        # remedy) have NO explicit per-paragraph override in the real
-        # generator — they inherit the Normal style default, i.e.
-        # fmt.body_before_pt/body_after_pt. Mirrored here so the preview
-        # actually responds to the spacing bar.
-        body_margin = pt_margin_css(fmt.body_before_pt, fmt.body_after_pt)
-
         # RIK transitional provision
         rik_prov = self.state.election.rik_provision
         if rik_prov.active:
@@ -913,19 +937,9 @@ class Phase3Tab(QWidget):
                     + f'</p>'
                 )
 
-        # Disposition points 2-3 — the real document always has these
-        # (phase3_docx.py's _build_document) regardless of what's filled
-        # in; the text itself isn't operator-configurable, but the
-        # paragraph spacing is (inherited body default, same as above).
-        blocks.append(
-            f'<p style="text-align:justify;margin:{body_margin}">'
-            '<b>2.</b> Ово решење објављује се на веб-презентацији Републичке '
-            'изборне комисије.</p>'
-        )
-        blocks.append(
-            f'<p style="text-align:justify;margin:{body_margin}">'
-            '<b>3.</b> Ово решење ступа на снагу даном објављивања.</p>'
-        )
+        # Points 2, 3, …
+        for p in dispozitiv_mod.closing(dispozitiv_mod.RESENJE, dispozitiv):
+            blocks.append(dispozitiv_html(p))
 
         # Образложење section -- forced onto its own page in the real
         # generator (paragraph_format.page_break_before = True); Qt's

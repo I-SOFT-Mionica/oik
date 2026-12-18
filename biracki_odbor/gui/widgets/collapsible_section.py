@@ -201,6 +201,10 @@ class CollapsibleSection(QWidget):
     def set_content(self, widget: QWidget) -> None:
         self._body_layout.addWidget(widget)
 
+    def content_layout(self) -> QVBoxLayout:
+        """The body's own layout, to build the section's fields into."""
+        return self._body_layout
+
     def is_expanded(self) -> bool:
         return self._expanded
 
