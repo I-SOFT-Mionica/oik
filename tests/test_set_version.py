@@ -5,6 +5,8 @@ stamped, its installer kept writing 0.1.0 to the registry and OIK's
 
 from __future__ import annotations
 
+import pytest
+
 import shutil
 import subprocess
 import sys
@@ -30,6 +32,8 @@ def test_both_apps_get_the_released_version(tmp_path: Path) -> None:
 
 
 def test_both_version_files_are_committed_by_the_release() -> None:
+    if not (REPO / ".releaserc.json").exists():
+        pytest.skip("release config is private, not in the public repo")
     import json
     plugins = json.loads((REPO / ".releaserc.json").read_text(encoding="utf-8"))["plugins"]
     git = next(p[1] for p in plugins if isinstance(p, list) and p[0] == "@semantic-release/git")
